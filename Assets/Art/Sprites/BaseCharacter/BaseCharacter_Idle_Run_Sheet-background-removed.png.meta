@@ -1,0 +1,899 @@
+fileFormatVersion: 2
+guid: c6a2dbb0a75ca8948b90b11c4b00a2ca
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4541808527126520423
+    second: BaseCharacter_Idle_Run_Sheet-background-removed_0
+  - first:
+      213: -5197269238914182434
+    second: BaseCharacter_Idle_Run_Sheet-background-removed_1
+  - first:
+      213: 7138896245772600202
+    second: BaseCharacter_Idle_Run_Sheet-background-removed_2
+  - first:
+      213: 9042133394216150814
+    second: BaseCharacter_Idle_Run_Sheet-background-removed_3
+  - first:
+      213: -603138267867814635
+    second: BaseCharacter_Idle_Run_Sheet-background-removed_4
+  - first:
+      213: -6251523828687121316
+    second: BaseCharacter_Idle_Run_Sheet-background-removed_5
+  - first:
+      213: 2298932992925214645
+    second: BaseCharacter_Idle_Run_Sheet-background-removed_6
+  - first:
+      213: 8214511307915777771
+    second: BaseCharacter_Idle_Run_Sheet-background-removed_7
+  - first:
+      213: -4128253821664701304
+    second: BaseCharacter_Idle_Run_Sheet-background-removed_8
+  - first:
+      213: -3847619012622770763
+    second: BaseCharacter_Idle_Run_Sheet-background-removed_9
+  - first:
+      213: -6471276528243671190
+    second: BaseCharacter_Idle_Run_Sheet-background-removed_10
+  - first:
+      213: -3689219236267274584
+    second: BaseCharacter_Idle_Run_Sheet-background-removed_11
+  - first:
+      213: -5929495869317160398
+    second: BaseCharacter_Idle_Run_Sheet-background-removed_12
+  - first:
+      213: 2880757256057359583
+    second: BaseCharacter_Idle_Run_Sheet-background-removed_13
+  - first:
+      213: 899216489246260538
+    second: BaseCharacter_Idle_Run_Sheet-background-removed_14
+  - first:
+      213: -3137561520923486265
+    second: BaseCharacter_Idle_Run_Sheet-background-removed_15
+  - first:
+      213: 1638161142188438840
+    second: BaseCharacter_Idle_Run_Sheet-background-removed_16
+  - first:
+      213: -29677193309689945
+    second: BaseCharacter_Idle_Run_Sheet-background-removed_17
+  - first:
+      213: 8748809297074963723
+    second: BaseCharacter_Idle_Run_Sheet-background-removed_18
+  - first:
+      213: -3001836798148385820
+    second: BaseCharacter_Idle_Run_Sheet-background-removed_19
+  - first:
+      213: 7463243578426642409
+    second: BaseCharacter_Idle_Run_Sheet-background-removed_20
+  - first:
+      213: 2080793407324328047
+    second: BaseCharacter_Idle_Run_Sheet-background-removed_21
+  - first:
+      213: 8285511503329250797
+    second: BaseCharacter_Idle_Run_Sheet-background-removed_22
+  - first:
+      213: 8692041124965031524
+    second: BaseCharacter_Idle_Run_Sheet-background-removed_23
+  - first:
+      213: -7502651015520395566
+    second: BaseCharacter_Idle_Run_Sheet-background-removed_24
+  - first:
+      213: 8666069925996387803
+    second: BaseCharacter_Idle_Run_Sheet-background-removed_25
+  - first:
+      213: 5340698923356956075
+    second: BaseCharacter_Idle_Run_Sheet-background-removed_26
+  - first:
+      213: 3485824589817236175
+    second: BaseCharacter_Idle_Run_Sheet-background-removed_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Idle_Unarmed_0
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 532
+        width: 66
+        height: 136
+      alignment: 9
+      pivot: {x: 0.5151515, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57a92a8b2482d2244930eb34d9f7748f
+      internalID: 414555562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle_Unarmed_1
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 532
+        width: 66
+        height: 136
+      alignment: 9
+      pivot: {x: 0.5151515, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba57b3dd0ec940d48ac8c8d8bd034633
+      internalID: -161956574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle_Unarmed_2
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 532
+        width: 66
+        height: 136
+      alignment: 9
+      pivot: {x: 0.5151515, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c383c9eda6583bc4caf3b042f3d40d7f
+      internalID: -398268221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle_Unarmed_3
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 532
+        width: 66
+        height: 136
+      alignment: 9
+      pivot: {x: 0.50757575, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66b5a3aba5c47104b964852ea678207f
+      internalID: -1048621077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle_Unarmed_4
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 532
+        width: 66
+        height: 136
+      alignment: 9
+      pivot: {x: 0.5151515, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55935797eb1cdce45a366eef2d17a34a
+      internalID: 1953731258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle_Unarmed_5
+      rect:
+        serializedVersion: 2
+        x: 921
+        y: 532
+        width: 66
+        height: 136
+      alignment: 9
+      pivot: {x: 0.50757575, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eeaebb09c7ba8604cb40315dc901dfec
+      internalID: -374289770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run_Unarmed_0
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 367
+        width: 103
+        height: 135
+      alignment: 9
+      pivot: {x: 0.6262136, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b870f2a5ddfb63c4fb986211d632e294
+      internalID: -715737133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run_Unarmed_1
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 367
+        width: 95
+        height: 135
+      alignment: 9
+      pivot: {x: 0.69473684, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db85717c5b2b77f40ac28c9e9c436f4e
+      internalID: 2010345781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run_Unarmed_2
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 367
+        width: 67
+        height: 135
+      alignment: 9
+      pivot: {x: 0.57462686, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26b70b0d090cff0499286dfa13b20f45
+      internalID: 35683362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run_Unarmed_3
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 367
+        width: 97
+        height: 135
+      alignment: 9
+      pivot: {x: 0.6030928, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8778620976a1ea44c9dac13fcfd694ff
+      internalID: -850387757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run_Unarmed_4
+      rect:
+        serializedVersion: 2
+        x: 763
+        y: 367
+        width: 102
+        height: 135
+      alignment: 9
+      pivot: {x: 0.622549, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 918a9a4c1f878e945aa173ac2f92e858
+      internalID: -1495877626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run_Unarmed_5
+      rect:
+        serializedVersion: 2
+        x: 903
+        y: 367
+        width: 94
+        height: 135
+      alignment: 9
+      pivot: {x: 0.6968085, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffa0023f589d16b4099495c6bfdd40cb
+      internalID: -158720543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run_Unarmed_6
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 367
+        width: 71
+        height: 135
+      alignment: 9
+      pivot: {x: 0.5915493, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4ff4e8954d229647bf5f57dbf5a0add
+      internalID: -647431146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run_Unarmed_7
+      rect:
+        serializedVersion: 2
+        x: 1185
+        y: 367
+        width: 102
+        height: 135
+      alignment: 9
+      pivot: {x: 0.5294118, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a75501f9dee66934b883de9b6b2d8159
+      internalID: 460749117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle_Weapon_0
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 197
+        width: 90
+        height: 136
+      alignment: 9
+      pivot: {x: 0.45555556, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 764058655dc3d754c9eb9aba7d396a80
+      internalID: 752457651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle_Weapon_1
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 197
+        width: 90
+        height: 136
+      alignment: 9
+      pivot: {x: 0.45555556, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2505930c1952974eb215d3714d00d05
+      internalID: -254774569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle_Weapon_2
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 197
+        width: 89
+        height: 136
+      alignment: 9
+      pivot: {x: 0.4550562, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3cfa8269291d0d345972cf126217b3cf
+      internalID: -593512685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle_Weapon_3
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 197
+        width: 90
+        height: 136
+      alignment: 9
+      pivot: {x: 0.4611111, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ca696f5b2bc5e141910b6b7b54b8194
+      internalID: 747198475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle_Weapon_4
+      rect:
+        serializedVersion: 2
+        x: 773
+        y: 197
+        width: 90
+        height: 136
+      alignment: 9
+      pivot: {x: 0.45555556, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3131a7fc2e8071445a6c7d379f61231c
+      internalID: -352330512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle_Weapon_5
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 197
+        width: 90
+        height: 136
+      alignment: 9
+      pivot: {x: 0.4611111, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 086055dff90d3164382a57a7b39d9040
+      internalID: 1410476020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run_Weapon_0
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 33
+        width: 104
+        height: 134
+      alignment: 9
+      pivot: {x: 0.6298077, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0de709712469579488e466a492681e60
+      internalID: 1600517618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run_Weapon_1
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 33
+        width: 125
+        height: 134
+      alignment: 9
+      pivot: {x: 0.528, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e43e188fc42ec9e438515f5ec4e9b641
+      internalID: -1034118396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run_Weapon_2
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 33
+        width: 85
+        height: 134
+      alignment: 9
+      pivot: {x: 0.48235294, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 682f72794707afc48b335c327f58fef6
+      internalID: -1838524938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run_Weapon_3
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 33
+        width: 120
+        height: 134
+      alignment: 9
+      pivot: {x: 0.59583336, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a683bad4c4c17d644a4c3198facb0464
+      internalID: 672850660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run_Weapon_4
+      rect:
+        serializedVersion: 2
+        x: 759
+        y: 33
+        width: 106
+        height: 134
+      alignment: 9
+      pivot: {x: 0.6367925, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b3cfade64a6978469777b3722e7a6f6
+      internalID: 294658393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run_Weapon_5
+      rect:
+        serializedVersion: 2
+        x: 903
+        y: 33
+        width: 122
+        height: 134
+      alignment: 9
+      pivot: {x: 0.53688526, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4348bb4401c1bd541aa3f67891571334
+      internalID: -74106206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run_Weapon_6
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 33
+        width: 97
+        height: 134
+      alignment: 9
+      pivot: {x: 0.4329897, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d20baafe05595c94aba3ad3e2958858c
+      internalID: -794706972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Run_Weapon_7
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 33
+        width: 105
+        height: 134
+      alignment: 9
+      pivot: {x: 0.552381, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbf6a4cc73108754db56097ca08f3cdd
+      internalID: 1225808625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: aad12e8fe01e6b34786d6403478fe213
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      BaseCharacter_Idle_Run_Sheet-background-removed_0: 4541808527126520423
+      BaseCharacter_Idle_Run_Sheet-background-removed_1: -5197269238914182434
+      BaseCharacter_Idle_Run_Sheet-background-removed_10: -6471276528243671190
+      BaseCharacter_Idle_Run_Sheet-background-removed_11: -3689219236267274584
+      BaseCharacter_Idle_Run_Sheet-background-removed_12: -5929495869317160398
+      BaseCharacter_Idle_Run_Sheet-background-removed_13: 2880757256057359583
+      BaseCharacter_Idle_Run_Sheet-background-removed_14: 899216489246260538
+      BaseCharacter_Idle_Run_Sheet-background-removed_15: -3137561520923486265
+      BaseCharacter_Idle_Run_Sheet-background-removed_16: 1638161142188438840
+      BaseCharacter_Idle_Run_Sheet-background-removed_17: -29677193309689945
+      BaseCharacter_Idle_Run_Sheet-background-removed_18: 8748809297074963723
+      BaseCharacter_Idle_Run_Sheet-background-removed_19: -3001836798148385820
+      BaseCharacter_Idle_Run_Sheet-background-removed_2: 7138896245772600202
+      BaseCharacter_Idle_Run_Sheet-background-removed_20: 7463243578426642409
+      BaseCharacter_Idle_Run_Sheet-background-removed_21: 2080793407324328047
+      BaseCharacter_Idle_Run_Sheet-background-removed_22: 8285511503329250797
+      BaseCharacter_Idle_Run_Sheet-background-removed_23: 8692041124965031524
+      BaseCharacter_Idle_Run_Sheet-background-removed_24: -7502651015520395566
+      BaseCharacter_Idle_Run_Sheet-background-removed_25: 8666069925996387803
+      BaseCharacter_Idle_Run_Sheet-background-removed_26: 5340698923356956075
+      BaseCharacter_Idle_Run_Sheet-background-removed_27: 3485824589817236175
+      BaseCharacter_Idle_Run_Sheet-background-removed_3: 9042133394216150814
+      BaseCharacter_Idle_Run_Sheet-background-removed_4: -603138267867814635
+      BaseCharacter_Idle_Run_Sheet-background-removed_5: -6251523828687121316
+      BaseCharacter_Idle_Run_Sheet-background-removed_6: 2298932992925214645
+      BaseCharacter_Idle_Run_Sheet-background-removed_7: 8214511307915777771
+      BaseCharacter_Idle_Run_Sheet-background-removed_8: -4128253821664701304
+      BaseCharacter_Idle_Run_Sheet-background-removed_9: -3847619012622770763
+      Idle_Unarmed_0: 414555562
+      Idle_Unarmed_1: -161956574
+      Idle_Unarmed_2: -398268221
+      Idle_Unarmed_3: -1048621077
+      Idle_Unarmed_4: 1953731258
+      Idle_Unarmed_5: -374289770
+      Idle_Weapon_0: 752457651
+      Idle_Weapon_1: -254774569
+      Idle_Weapon_2: -593512685
+      Idle_Weapon_3: 747198475
+      Idle_Weapon_4: -352330512
+      Idle_Weapon_5: 1410476020
+      Run_Unarmed_0: -715737133
+      Run_Unarmed_1: 2010345781
+      Run_Unarmed_2: 35683362
+      Run_Unarmed_3: -850387757
+      Run_Unarmed_4: -1495877626
+      Run_Unarmed_5: -158720543
+      Run_Unarmed_6: -647431146
+      Run_Unarmed_7: 460749117
+      Run_Weapon_0: 1600517618
+      Run_Weapon_1: -1034118396
+      Run_Weapon_2: -1838524938
+      Run_Weapon_3: 672850660
+      Run_Weapon_4: 294658393
+      Run_Weapon_5: -74106206
+      Run_Weapon_6: -794706972
+      Run_Weapon_7: 1225808625
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
