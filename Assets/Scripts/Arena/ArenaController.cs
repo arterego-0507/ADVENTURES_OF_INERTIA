@@ -10,7 +10,9 @@ namespace AdventuresOfInertia.Arena
     {
         [Header("Scene-Placed Top Tiles")]
         [SerializeField] private List<ArenaTile> topTiles = new List<ArenaTile>();
-        [SerializeField] private float neighborRecoilFactor = 0.45f;
+        [SerializeField] private float tileHalfWidth = 0.5f;
+        [SerializeField] private float behindTileHeightRatio = 0.65f;
+        [SerializeField] private float behindTileDelay = 0.04f;
 
         public IReadOnlyList<ArenaTile> Tiles => topTiles;
 
@@ -27,15 +29,33 @@ namespace AdventuresOfInertia.Arena
                 topTiles.AddRange(tiles);
         }
 
-        public ArenaTile NotifyStepAt(float worldX)
+        public ArenaTile NotifyStepAt(float worldX, float footHalfWidth = 0.25f)
         {
-            int index = FindNearestTileIndex(worldX);
-            if (index < 0) return null;
+            if (topTiles.Count == 0) return null;
+
+            float footMin = worldX - footHalfWidth;
+            float footMax = worldX + footHalfWidth;
+            ArenaTile primary = null;
+            float bestDist = float.MaxValue;
 
             for (int i = 0; i < topTiles.Count; i++)
-                topTiles[i].SetSteppedOn(i == index);
+            {
+                float tileX = topTiles[i].transform.position.x;
+                bool overlaps = (tileX + tileHalfWidth) >= footMin && (tileX - tileHalfWidth) <= footMax;
+                topTiles[i].SetSteppedOn(overlaps);
 
-            return topTiles[index];
+                if (overlaps)
+                {
+                    float d = Mathf.Abs(tileX - worldX);
+                    if (d < bestDist)
+                    {
+                        bestDist = d;
+                        primary = topTiles[i];
+                    }
+                }
+            }
+
+            return primary;
         }
 
         public void ClearSteppedTiles()
@@ -44,18 +64,56 @@ namespace AdventuresOfInertia.Arena
                 topTiles[i].SetSteppedOn(false);
         }
 
-        public ArenaTile NotifyJumpAt(float worldX, float impulse)
+        public ArenaTile NotifyJumpAt(float worldX, float footHalfWidth, int facingDir, float launchHeight = -1f)
         {
-            int index = FindNearestTileIndex(worldX);
-            if (index < 0) return null;
+            if (topTiles.Count == 0) return null;
 
-            ArenaTile center = topTiles[index];
-            center.TriggerJumpRecoil(impulse);
+            float footMin = worldX - footHalfWidth;
+            float footMax = worldX + footHalfWidth;
+            var overlapped = new List<ArenaTile>(2);
 
-            if (index > 0) topTiles[index - 1].TriggerJumpRecoil(impulse * neighborRecoilFactor);
-            if (index < topTiles.Count - 1) topTiles[index + 1].TriggerJumpRecoil(impulse * neighborRecoilFactor);
+            for (int i = 0; i < topTiles.Count; i++)
+            {
+                float tileX = topTiles[i].transform.position.x;
+                if ((tileX + tileHalfWidth) >= footMin && (tileX - tileHalfWidth) <= footMax)
+                    overlapped.Add(topTiles[i]);
+            }
 
-            return center;
+            if (overlapped.Count == 0)
+            {
+                int fallback = FindNearestTileIndex(worldX);
+                if (fallback < 0) return null;
+                topTiles[fallback].TriggerJumpRecoil(launchHeight, 0f);
+                return topTiles[fallback];
+            }
+
+            if (overlapped.Count == 1)
+            {
+                overlapped[0].TriggerJumpRecoil(launchHeight, 0f);
+                return overlapped[0];
+            }
+
+            // Asymmetric two-tile lift: forward tile lifts higher, behind tile lifts lower with slight stagger.
+            ArenaTile forward = overlapped[0];
+            float bestDot = forward.transform.position.x * facingDir;
+            for (int i = 1; i < overlapped.Count; i++)
+            {
+                float dot = overlapped[i].transform.position.x * facingDir;
+                if (dot > bestDot)
+                {
+                    bestDot = dot;
+                    forward = overlapped[i];
+                }
+            }
+
+            for (int i = 0; i < overlapped.Count; i++)
+            {
+                bool isForward = ReferenceEquals(overlapped[i], forward);
+                float h = isForward ? launchHeight : (launchHeight > 0f ? launchHeight * behindTileHeightRatio : -1f);
+                overlapped[i].TriggerJumpRecoil(h, isForward ? 0f : behindTileDelay);
+            }
+
+            return forward;
         }
 
         private int FindNearestTileIndex(float worldX)

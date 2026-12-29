@@ -1,10 +1,12 @@
 using AdventuresOfInertia.Core;
+using UnityEngine;
 
 namespace AdventuresOfInertia.Player
 {
     public enum PlayerMovementStateId
     {
         Idle,
+        Walk,
         Run,
         Jump,
         Fall,
@@ -34,51 +36,59 @@ namespace AdventuresOfInertia.Player
         public PlayerIdleState(PlayerController player, StateMachine sm) : base(player, sm) { }
         public override PlayerMovementStateId StateId => PlayerMovementStateId.Idle;
 
+        public override void Enter() => Player.PlayIdleAnim();
+
         public override void FixedTick(float fixedDeltaTime)
         {
             Player.ApplyHorizontalMovement(0f, fixedDeltaTime);
 
-            if (Player.TryConsumeBufferedJump())
-            {
-                Sm.ChangeState(Player.JumpState);
-                return;
-            }
+            if (Player.TryConsumeBufferedJump()) { Sm.ChangeState(Player.JumpState); return; }
+            if (!Player.IsGrounded && !Player.HasCoyoteTime) { Sm.ChangeState(Player.FallState); return; }
 
-            if (!Player.IsGrounded)
-            {
-                Sm.ChangeState(Player.FallState);
-                return;
-            }
-
-            if (UnityEngine.Mathf.Abs(Player.MoveInputX) > 0.01f)
-                Sm.ChangeState(Player.RunState);
+            if (Mathf.Abs(Player.MoveInputX) > 0.01f)
+                Sm.ChangeState(Player.IsRunning ? Player.RunState : Player.WalkState);
         }
     }
 
-    public sealed class PlayerRunState : PlayerStateBase
+    public abstract class PlayerGroundedMoveState : PlayerStateBase
     {
-        public PlayerRunState(PlayerController player, StateMachine sm) : base(player, sm) { }
-        public override PlayerMovementStateId StateId => PlayerMovementStateId.Run;
+        protected PlayerGroundedMoveState(PlayerController player, StateMachine sm) : base(player, sm) { }
+
+        protected abstract float TargetSpeed { get; }
 
         public override void FixedTick(float fixedDeltaTime)
         {
-            Player.ApplyHorizontalMovement(Player.MoveInputX, fixedDeltaTime);
+            Player.ApplyHorizontalMovement(Player.MoveInputX, fixedDeltaTime, TargetSpeed);
 
-            if (Player.TryConsumeBufferedJump())
+            if (Player.TryConsumeBufferedJump()) { Sm.ChangeState(Player.JumpState); return; }
+            if (!Player.IsGrounded && !Player.HasCoyoteTime) { Sm.ChangeState(Player.FallState); return; }
+
+            if (Mathf.Abs(Player.MoveInputX) <= 0.01f)
             {
-                Sm.ChangeState(Player.JumpState);
-                return;
-            }
-
-            if (!Player.IsGrounded)
-            {
-                Sm.ChangeState(Player.FallState);
-                return;
-            }
-
-            if (UnityEngine.Mathf.Abs(Player.MoveInputX) <= 0.01f)
                 Sm.ChangeState(Player.IdleState);
+                return;
+            }
+
+            IState desired = Player.IsRunning ? Player.RunState : Player.WalkState;
+            if (!ReferenceEquals(Sm.CurrentState, desired))
+                Sm.ChangeState(desired);
         }
+    }
+
+    public sealed class PlayerWalkState : PlayerGroundedMoveState
+    {
+        public PlayerWalkState(PlayerController player, StateMachine sm) : base(player, sm) { }
+        public override PlayerMovementStateId StateId => PlayerMovementStateId.Walk;
+        protected override float TargetSpeed => Player.WalkSpeed;
+        public override void Enter() => Player.PlayWalkAnim();
+    }
+
+    public sealed class PlayerRunState : PlayerGroundedMoveState
+    {
+        public PlayerRunState(PlayerController player, StateMachine sm) : base(player, sm) { }
+        public override PlayerMovementStateId StateId => PlayerMovementStateId.Run;
+        protected override float TargetSpeed => Player.RunSpeed;
+        public override void Enter() => Player.PlayRunAnim();
     }
 
     public sealed class PlayerJumpState : PlayerStateBase
@@ -91,7 +101,7 @@ namespace AdventuresOfInertia.Player
         public override void FixedTick(float fixedDeltaTime)
         {
             Player.ApplyHorizontalMovement(Player.MoveInputX, fixedDeltaTime);
-            Player.ApplyVerticalGravity(fixedDeltaTime);
+            Player.SyncGravityScale(false);
 
             if (Player.VerticalVelocity <= 0f)
                 Sm.ChangeState(Player.FallState);
@@ -106,13 +116,9 @@ namespace AdventuresOfInertia.Player
         public override void FixedTick(float fixedDeltaTime)
         {
             Player.ApplyHorizontalMovement(Player.MoveInputX, fixedDeltaTime);
-            Player.ApplyVerticalGravity(fixedDeltaTime);
+            Player.SyncGravityScale(true);
 
-            if (Player.TryConsumeBufferedJump())
-            {
-                Sm.ChangeState(Player.JumpState);
-                return;
-            }
+            if (Player.TryConsumeBufferedJump()) { Sm.ChangeState(Player.JumpState); return; }
 
             if (Player.IsGrounded && Player.VerticalVelocity <= 0.05f)
                 Sm.ChangeState(Player.LandState);
@@ -129,7 +135,7 @@ namespace AdventuresOfInertia.Player
         public override void Enter()
         {
             _landTimer = Player.LandRecoveryDuration;
-            Player.SetVelocityY(0f);
+            Player.SyncGravityScale(false);
         }
 
         public override void FixedTick(float fixedDeltaTime)
@@ -137,20 +143,14 @@ namespace AdventuresOfInertia.Player
             Player.ApplyHorizontalMovement(Player.MoveInputX, fixedDeltaTime);
             _landTimer -= fixedDeltaTime;
 
-            if (Player.TryConsumeBufferedJump())
-            {
-                Sm.ChangeState(Player.JumpState);
-                return;
-            }
-
-            if (!Player.IsGrounded)
-            {
-                Sm.ChangeState(Player.FallState);
-                return;
-            }
+            if (Player.TryConsumeBufferedJump()) { Sm.ChangeState(Player.JumpState); return; }
+            if (!Player.IsGrounded && !Player.HasCoyoteTime) { Sm.ChangeState(Player.FallState); return; }
 
             if (_landTimer <= 0f)
-                Sm.ChangeState(UnityEngine.Mathf.Abs(Player.MoveInputX) > 0.01f ? Player.RunState : Player.IdleState);
+            {
+                if (Mathf.Abs(Player.MoveInputX) <= 0.01f) Sm.ChangeState(Player.IdleState);
+                else Sm.ChangeState(Player.IsRunning ? Player.RunState : Player.WalkState);
+            }
         }
     }
 }

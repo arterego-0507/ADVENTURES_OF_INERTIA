@@ -68,11 +68,12 @@ namespace AdventuresOfInertia.Tests.PlayMode
             Assert.AreEqual(1, _player.FacingDirection);
             Assert.AreEqual(PlayerMovementStateId.Run, _player.CurrentStateId);
 
-            _player.SetManualInput(-1f);
-            for (int i = 0; i < 5; i++)
+            _player.SetManualInput(-0.5f, false);
+            for (int i = 0; i < 10; i++)
                 yield return new WaitForFixedUpdate();
 
             Assert.AreEqual(-1, _player.FacingDirection);
+            Assert.AreEqual(PlayerMovementStateId.Walk, _player.CurrentStateId);
         }
 
         [UnityTest]
@@ -98,6 +99,111 @@ namespace AdventuresOfInertia.Tests.PlayMode
                 yield return new WaitForFixedUpdate();
 
             Assert.Greater(_playerGo.transform.position.y, startY + 0.5f);
+
+            // Verify center tile launched into mid-air (~1.6 half-jump height) and returned cleanly
+            float peakTileY = 0f;
+            foreach (var tile in _arena.Tiles)
+            {
+                if (tile.CurrentOffsetY > peakTileY) peakTileY = tile.CurrentOffsetY;
+            }
+            Assert.Greater(peakTileY, 0.8f, "Expected jumped tile to launch into mid-air.");
+
+            // Wait until tile lands back at 0 while player is still airborne/landing
+            for (int i = 0; i < 16; i++)
+                yield return new WaitForFixedUpdate();
+
+            Assert.AreEqual(0f, _arena.Tiles[4].CurrentOffsetY, 0.08f, "Expected jumped tile to return to exact baseY.");
+        }
+
+        [UnityTest]
+        public IEnumerator WallBounceTile_RecoilsIntoWallOnImpact()
+        {
+            var wallGo = new GameObject("LeftWallBounce");
+            wallGo.transform.position = new Vector3(-2.5f, -1.0f, 0f);
+            wallGo.transform.localScale = new Vector3(0.2f, 4f, 1f);
+            wallGo.AddComponent<BoxCollider2D>();
+            var wallTile = wallGo.AddComponent<ArenaTile>();
+            wallTile.InitializeWithAxis(new Vector2(-2.5f, -1.0f), Vector2.right);
+
+            _player.SetManualInput(-1f, true);
+            var rb = _playerGo.GetComponent<Rigidbody2D>();
+            float peakInwardVx = float.MinValue;
+            for (int i = 0; i < 30; i++)
+            {
+                yield return new WaitForFixedUpdate();
+                if (rb.linearVelocity.x > peakInwardVx) peakInwardVx = rb.linearVelocity.x;
+            }
+
+            Assert.Less(wallTile.CurrentOffset, -0.005f, "Expected LeftWallBounce tile to recoil into wall on impact.");
+            Assert.Greater(peakInwardVx, 0.5f, "Expected player to bounce back inward from wall.");
+            Object.Destroy(wallGo);
+        }
+
+        [UnityTest]
+        public IEnumerator WalkAcrossMultipleDippingTiles_DoesNotGetStuckOnTileSeams()
+        {
+            float startX = _playerGo.transform.position.x;
+            _player.SetManualInput(1f, false);
+
+            for (int i = 0; i < 40; i++)
+                yield return new WaitForFixedUpdate();
+
+            Assert.Greater(_playerGo.transform.position.x, startX + 2.2f, "Player snagged on dipped tile seams while walking.");
+        }
+
+        [UnityTest]
+        public IEnumerator StraddleTwoTiles_DipsBothTilesSmoothly()
+        {
+            _playerGo.transform.position = new Vector3(0.5f, -1.9f, 0f);
+            for (int i = 0; i < 20; i++)
+                yield return new WaitForFixedUpdate();
+
+            Assert.Less(_arena.Tiles[4].CurrentOffsetY, -0.005f, "Expected left straddled tile to dip.");
+            Assert.Less(_arena.Tiles[5].CurrentOffsetY, -0.005f, "Expected right straddled tile to dip.");
+        }
+
+        [UnityTest]
+        public IEnumerator WallJump_DoesNotAllowInfiniteClimbOutOfArena()
+        {
+            var wallGo = new GameObject("LeftWallBounce");
+            wallGo.transform.position = new Vector3(-0.7f, 2f, 0f);
+            wallGo.transform.localScale = new Vector3(0.2f, 16f, 1f);
+            wallGo.AddComponent<BoxCollider2D>();
+            var wallTile = wallGo.AddComponent<ArenaTile>();
+            wallTile.InitializeWithAxis(new Vector2(-0.7f, 2f), Vector2.right);
+
+            _player.SetManualInput(-1f, false);
+            _player.RequestJump();
+            for (int i = 0; i < 15; i++)
+                yield return new WaitForFixedUpdate();
+
+            _player.RequestJump();
+            yield return new WaitForFixedUpdate();
+            yield return new WaitForFixedUpdate();
+
+            Assert.IsFalse(_player.IsGrounded, "Wall collider must not count as ground.");
+            Assert.Less(_playerGo.transform.position.y, 4.0f, "Player must not climb wall out of arena.");
+            Object.Destroy(wallGo);
+        }
+
+        [UnityTest]
+        public IEnumerator StraddledJump_LiftsForwardTileHigherThanBehindTile()
+        {
+            _playerGo.transform.position = new Vector3(0.5f, -1.9f, 0f);
+            _player.SetManualInput(0.1f, false);
+            for (int i = 0; i < 15; i++)
+                yield return new WaitForFixedUpdate();
+
+            _player.SetManualInput(0f, false);
+            _player.RequestJump();
+
+            for (int i = 0; i < 10; i++)
+                yield return new WaitForFixedUpdate();
+
+            float behindY = _arena.Tiles[4].CurrentOffsetY;
+            float forwardY = _arena.Tiles[5].CurrentOffsetY;
+            Assert.Greater(behindY, 0.4f, "Expected behind straddled tile to lift.");
+            Assert.Greater(forwardY, behindY, "Expected forward straddled tile to lift higher than behind tile.");
         }
     }
 }

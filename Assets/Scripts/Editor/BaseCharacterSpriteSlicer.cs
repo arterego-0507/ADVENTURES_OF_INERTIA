@@ -13,6 +13,7 @@ namespace AdventuresOfInertia.Editor
     {
         private const string SheetPath = "Assets/Art/Sprites/BaseCharacter/BaseCharacter_Idle_Run_Sheet-background-removed.png";
         private const byte AlphaThreshold = 15;
+        private const byte BottomAlphaThreshold = 100;
         private const int PaddingPx = 2;
         private const int MinBandHeight = 20;
         private const int MinSpriteWidth = 15;
@@ -61,7 +62,8 @@ namespace AdventuresOfInertia.Editor
                     int x0 = Mathf.Max(0, minX - PaddingPx);
                     int x1 = Mathf.Min(w - 1, maxX + PaddingPx);
                     int yTop = Mathf.Max(0, topY - PaddingPx);
-                    int yBot = Mathf.Min(h - 1, bottomY + PaddingPx);
+                    // Tight bottom with 0 padding so pivot.y=0 sits flush on the feet (no floating gap).
+                    int yBot = FindTightBottomY(pixels, w, h, minX, maxX, topY, bottomY);
 
                     int rectW = x1 - x0 + 1;
                     int rectH = yBot - yTop + 1;
@@ -191,6 +193,21 @@ namespace AdventuresOfInertia.Editor
             }
 
             return headMinX <= headMaxX ? (headMinX + headMaxX) * 0.5f : (minX + maxX) * 0.5f;
+        }
+
+        private static int FindTightBottomY(Color32[] pixels, int w, int h, int minX, int maxX, int bandTop, int bandBottom)
+        {
+            for (int yTop = bandBottom; yTop >= bandTop; yTop--)
+            {
+                int rowOffset = (h - 1 - yTop) * w;
+                for (int x = minX; x <= maxX; x++)
+                {
+                    if (pixels[rowOffset + x].a > BottomAlphaThreshold)
+                        return yTop;
+                }
+            }
+
+            return bandBottom;
         }
     }
 }

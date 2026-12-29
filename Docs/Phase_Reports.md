@@ -32,3 +32,19 @@
   * EditMode: **3/3 Passed** (`BaseSetupSmokeTests`, `StateMachineTests` ×2)
   * PlayMode: **2/2 Passed** (`PlayerMovementTests.HorizontalInput_MovesPlayerAndFlipsFacing`, `PlayerMovementTests.StepAndJump_DipsTileOnStepAndBouncesOnJump`)
 * **RCA Logged:** `Docs/RCA_Log.md` — PlayMode ground-check self-collider overlap fixed via `ContactFilter2D` excluding self (`Repeat Count: 1`).
+
+---
+
+## Phase 3 (`3.locomotion-ground`) — Step 1: Weaponized Locomotion & Physics Polish
+* **Code & Architecture:**
+  * `Assets/Scripts/Core/SpriteFrameAnimator.cs` & `IKnockbackReceiver.cs`
+  * `Assets/Scripts/Player/PlayerMovementStates.cs` (`Idle`, `Walk`, `Run`, `Jump`, `Fall`, `Land` via shared `PlayerGroundedMoveState`)
+  * `Assets/Scripts/Player/PlayerController.cs` (`Rb.gravityScale` active + `bounceScale` jump impulse, Option A `AddForce` horizontal movement, `RT`/`Shift` Sprint, wall-ground exclusion, coyote `Fall` stability)
+  * `Assets/Scripts/Arena/ArenaTile.cs` & `ArenaController.cs` (two-tile straddle dip, asymmetric two-tile mid-air launch, speed-gated wall bounce-back force)
+  * `Assets/InputSystem_Actions.inputactions` (Gamepad `Sprint` bound to `<Gamepad>/rightTrigger`)
+  * `Assets/Scenes/SampleScene.unity` (wired `SpriteFrameAnimator`, `Idle_Weapon`/`Run_Weapon` frames, `LeftWallBounce` & `RightWallBounce`, `0.99` tile widths, `y = 13` walls)
+* **Skills Created:** `.agents/skills/ask-before-mechanic-choice/SKILL.md`, `.agents/skills/grounded-seam-stability/SKILL.md`
+* **Tests (Live Unity Editor):**
+  * EditMode: **3/3 Passed**
+  * PlayMode: **7/7 Passed** (`HorizontalInput_MovesPlayerAndFlipsFacing`, `StepAndJump_DipsTileOnStepAndBouncesOnJump`, `StraddledJump_LiftsForwardTileHigherThanBehindTile`, `StraddleTwoTiles_DipsBothTilesSmoothly`, `WalkAcrossMultipleDippingTiles_DoesNotGetStuckOnTileSeams`, `WallBounceTile_RecoilsIntoWallOnImpact`, `WallJump_DoesNotAllowInfiniteClimbOutOfArena`)
+  * Manual Test Cases: **3/3 Passed** (Straddled asymmetric jump lift, Sprint wall bounce-back, Walk wall stop).
