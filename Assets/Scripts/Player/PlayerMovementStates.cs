@@ -10,7 +10,9 @@ namespace AdventuresOfInertia.Player
         Run,
         Jump,
         Fall,
-        Land
+        Land,
+        WallBounce,
+        Attack
     }
 
     public abstract class PlayerStateBase : IState
@@ -42,6 +44,7 @@ namespace AdventuresOfInertia.Player
         {
             Player.ApplyHorizontalMovement(0f, fixedDeltaTime);
 
+            if (Player.TryConsumeBufferedAttack()) { Player.AttackState.ResetCombo(); Sm.ChangeState(Player.AttackState); return; }
             if (Player.TryConsumeBufferedJump()) { Sm.ChangeState(Player.JumpState); return; }
             if (!Player.IsGrounded && !Player.HasCoyoteTime) { Sm.ChangeState(Player.FallState); return; }
 
@@ -60,6 +63,7 @@ namespace AdventuresOfInertia.Player
         {
             Player.ApplyHorizontalMovement(Player.MoveInputX, fixedDeltaTime, TargetSpeed);
 
+            if (Player.TryConsumeBufferedAttack()) { Player.AttackState.ResetCombo(); Sm.ChangeState(Player.AttackState); return; }
             if (Player.TryConsumeBufferedJump()) { Sm.ChangeState(Player.JumpState); return; }
             if (!Player.IsGrounded && !Player.HasCoyoteTime) { Sm.ChangeState(Player.FallState); return; }
 
@@ -96,7 +100,11 @@ namespace AdventuresOfInertia.Player
         public PlayerJumpState(PlayerController player, StateMachine sm) : base(player, sm) { }
         public override PlayerMovementStateId StateId => PlayerMovementStateId.Jump;
 
-        public override void Enter() => Player.ExecuteJumpLaunch();
+        public override void Enter()
+        {
+            Player.ExecuteJumpLaunch();
+            Player.PlayJumpLaunchAnim();
+        }
 
         public override void FixedTick(float fixedDeltaTime)
         {
@@ -113,6 +121,8 @@ namespace AdventuresOfInertia.Player
         public PlayerFallState(PlayerController player, StateMachine sm) : base(player, sm) { }
         public override PlayerMovementStateId StateId => PlayerMovementStateId.Fall;
 
+        public override void Enter() => Player.PlayFallAnim();
+
         public override void FixedTick(float fixedDeltaTime)
         {
             Player.ApplyHorizontalMovement(Player.MoveInputX, fixedDeltaTime);
@@ -120,7 +130,7 @@ namespace AdventuresOfInertia.Player
 
             if (Player.TryConsumeBufferedJump()) { Sm.ChangeState(Player.JumpState); return; }
 
-            if (Player.IsGrounded && Player.VerticalVelocity <= 0.05f)
+            if (Player.IsGrounded && Player.VerticalVelocity <= 0.5f)
                 Sm.ChangeState(Player.LandState);
         }
     }
@@ -136,6 +146,7 @@ namespace AdventuresOfInertia.Player
         {
             _landTimer = Player.LandRecoveryDuration;
             Player.SyncGravityScale(false);
+            Player.PlayLandAnim();
         }
 
         public override void FixedTick(float fixedDeltaTime)
@@ -143,6 +154,7 @@ namespace AdventuresOfInertia.Player
             Player.ApplyHorizontalMovement(Player.MoveInputX, fixedDeltaTime);
             _landTimer -= fixedDeltaTime;
 
+            if (Player.TryConsumeBufferedAttack()) { Player.AttackState.ResetCombo(); Sm.ChangeState(Player.AttackState); return; }
             if (Player.TryConsumeBufferedJump()) { Sm.ChangeState(Player.JumpState); return; }
             if (!Player.IsGrounded && !Player.HasCoyoteTime) { Sm.ChangeState(Player.FallState); return; }
 
@@ -150,6 +162,32 @@ namespace AdventuresOfInertia.Player
             {
                 if (Mathf.Abs(Player.MoveInputX) <= 0.01f) Sm.ChangeState(Player.IdleState);
                 else Sm.ChangeState(Player.IsRunning ? Player.RunState : Player.WalkState);
+            }
+        }
+    }
+
+    public sealed class PlayerWallBounceState : PlayerStateBase
+    {
+        public PlayerWallBounceState(PlayerController player, StateMachine sm) : base(player, sm) { }
+        public override PlayerMovementStateId StateId => PlayerMovementStateId.WallBounce;
+
+        public override void Enter() => Player.PlayWallBounceFrame();
+
+        public override void FixedTick(float fixedDeltaTime)
+        {
+            Player.SyncGravityScale(Player.VerticalVelocity < 0f);
+
+            if (!Player.IsGrounded)
+                Player.PlayWallBounceFrame();
+
+            if (!Player.IsHorizontalLocked)
+            {
+                if (!Player.IsGrounded && !Player.HasCoyoteTime)
+                    Sm.ChangeState(Player.FallState);
+                else if (Mathf.Abs(Player.MoveInputX) > 0.01f)
+                    Sm.ChangeState(Player.IsRunning ? Player.RunState : Player.WalkState);
+                else
+                    Sm.ChangeState(Player.IdleState);
             }
         }
     }

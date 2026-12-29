@@ -277,6 +277,9 @@ MonoBehaviour:
   springDamping: 14
   maxRecoilDepth: 0.35
   wallImpactRecoil: 2.2
+  bounceMinSpeed: 4.8
+  wallBounceBackImpulse: 6.5
+  wallBounceLockSeconds: 0.12
   defaultLaunchHeight: 1.6
   launchDuration: 0.4
 --- !u!1 &184735883
@@ -437,6 +440,9 @@ MonoBehaviour:
   springDamping: 14
   maxRecoilDepth: 0.35
   wallImpactRecoil: 2.2
+  bounceMinSpeed: 4.8
+  wallBounceBackImpulse: 6.5
+  wallBounceLockSeconds: 0.12
   defaultLaunchHeight: 1.6
   launchDuration: 0.4
 --- !u!1 &236418481
@@ -583,6 +589,9 @@ MonoBehaviour:
   springDamping: 14
   maxRecoilDepth: 0.35
   wallImpactRecoil: 2.2
+  bounceMinSpeed: 4.8
+  wallBounceBackImpulse: 6.5
+  wallBounceLockSeconds: 0.12
   defaultLaunchHeight: 1.6
   launchDuration: 0.4
 --- !u!61 &314720119
@@ -1121,6 +1130,9 @@ MonoBehaviour:
   springDamping: 14
   maxRecoilDepth: 0.35
   wallImpactRecoil: 2.2
+  bounceMinSpeed: 4.8
+  wallBounceBackImpulse: 6.5
+  wallBounceLockSeconds: 0.12
   defaultLaunchHeight: 1.6
   launchDuration: 0.4
 --- !u!1 &470356073
@@ -1913,6 +1925,9 @@ MonoBehaviour:
   springDamping: 14
   maxRecoilDepth: 0.35
   wallImpactRecoil: 2.2
+  bounceMinSpeed: 4.8
+  wallBounceBackImpulse: 6.5
+  wallBounceLockSeconds: 0.12
   defaultLaunchHeight: 1.6
   launchDuration: 0.4
 --- !u!1 &910450687
@@ -2164,6 +2179,9 @@ MonoBehaviour:
   springDamping: 14
   maxRecoilDepth: 0.35
   wallImpactRecoil: 2.2
+  bounceMinSpeed: 4.8
+  wallBounceBackImpulse: 6.5
+  wallBounceLockSeconds: 0.12
   defaultLaunchHeight: 1.6
   launchDuration: 0.4
 --- !u!1 &956894782
@@ -2324,8 +2342,104 @@ MonoBehaviour:
   springDamping: 14
   maxRecoilDepth: 0.35
   wallImpactRecoil: 2.2
+  bounceMinSpeed: 4.8
+  wallBounceBackImpulse: 6.5
+  wallBounceLockSeconds: 0.12
   defaultLaunchHeight: 1.6
   launchDuration: 0.4
+--- !u!1 &967395194
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 967395197}
+  - component: {fileID: 967395196}
+  - component: {fileID: 967395195}
+  m_Layer: 0
+  m_Name: PlayerHitbox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &967395195
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 967395194}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3b9b88a83bbc51408835b5f3a500d6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::AdventuresOfInertia.Player.PlayerHitbox
+  localOffset: {x: 0.75, y: 0.65}
+  hitboxSize: {x: 1.1, y: 0.9}
+--- !u!61 &967395196
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 967395194}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1, y: 1}
+  m_EdgeRadius: 0
+--- !u!4 &967395197
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 967395194}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1721064236}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1029544231
 GameObject:
   m_ObjectHideFlags: 0
@@ -2484,6 +2598,9 @@ MonoBehaviour:
   springDamping: 14
   maxRecoilDepth: 0.35
   wallImpactRecoil: 2.2
+  bounceMinSpeed: 4.8
+  wallBounceBackImpulse: 6.5
+  wallBounceLockSeconds: 0.12
   defaultLaunchHeight: 1.6
   launchDuration: 0.4
 --- !u!1 &1068843171
@@ -2644,6 +2761,9 @@ MonoBehaviour:
   springDamping: 14
   maxRecoilDepth: 0.35
   wallImpactRecoil: 2.2
+  bounceMinSpeed: 4.8
+  wallBounceBackImpulse: 6.5
+  wallBounceLockSeconds: 0.12
   defaultLaunchHeight: 1.6
   launchDuration: 0.4
 --- !u!1 &1094117507
@@ -2986,6 +3106,9 @@ MonoBehaviour:
   springDamping: 14
   maxRecoilDepth: 0.35
   wallImpactRecoil: 2.2
+  bounceMinSpeed: 4.8
+  wallBounceBackImpulse: 6.5
+  wallBounceLockSeconds: 0.12
   defaultLaunchHeight: 1.6
   launchDuration: 0.4
 --- !u!1 &1170916076
@@ -3146,6 +3269,9 @@ MonoBehaviour:
   springDamping: 14
   maxRecoilDepth: 0.35
   wallImpactRecoil: 2.2
+  bounceMinSpeed: 4.8
+  wallBounceBackImpulse: 6.5
+  wallBounceLockSeconds: 0.12
   defaultLaunchHeight: 1.6
   launchDuration: 0.4
 --- !u!1 &1204517477
@@ -3186,6 +3312,9 @@ MonoBehaviour:
   springDamping: 14
   maxRecoilDepth: 0.35
   wallImpactRecoil: 2.2
+  bounceMinSpeed: 4.8
+  wallBounceBackImpulse: 6.5
+  wallBounceLockSeconds: 0.12
   defaultLaunchHeight: 1.6
   launchDuration: 0.4
 --- !u!61 &1204517479
@@ -3466,6 +3595,9 @@ MonoBehaviour:
   springDamping: 14
   maxRecoilDepth: 0.35
   wallImpactRecoil: 2.2
+  bounceMinSpeed: 4.8
+  wallBounceBackImpulse: 6.5
+  wallBounceLockSeconds: 0.12
   defaultLaunchHeight: 1.6
   launchDuration: 0.4
 --- !u!1 &1313119178
@@ -3768,6 +3900,9 @@ MonoBehaviour:
   springDamping: 14
   maxRecoilDepth: 0.35
   wallImpactRecoil: 2.2
+  bounceMinSpeed: 4.8
+  wallBounceBackImpulse: 6.5
+  wallBounceLockSeconds: 0.12
   defaultLaunchHeight: 1.6
   launchDuration: 0.4
 --- !u!1 &1343234611
@@ -4019,6 +4154,9 @@ MonoBehaviour:
   springDamping: 14
   maxRecoilDepth: 0.35
   wallImpactRecoil: 2.2
+  bounceMinSpeed: 4.8
+  wallBounceBackImpulse: 6.5
+  wallBounceLockSeconds: 0.12
   defaultLaunchHeight: 1.6
   launchDuration: 0.4
 --- !u!1 &1470197491
@@ -4179,6 +4317,9 @@ MonoBehaviour:
   springDamping: 14
   maxRecoilDepth: 0.35
   wallImpactRecoil: 2.2
+  bounceMinSpeed: 4.8
+  wallBounceBackImpulse: 6.5
+  wallBounceLockSeconds: 0.12
   defaultLaunchHeight: 1.6
   launchDuration: 0.4
 --- !u!1 &1500970925
@@ -4234,6 +4375,9 @@ MonoBehaviour:
   springDamping: 14
   maxRecoilDepth: 0.35
   wallImpactRecoil: 2.2
+  bounceMinSpeed: 4.8
+  wallBounceBackImpulse: 6.5
+  wallBounceLockSeconds: 0.12
   defaultLaunchHeight: 1.6
   launchDuration: 0.4
 --- !u!61 &1500970928
@@ -4483,6 +4627,8 @@ MonoBehaviour:
   - {fileID: 1651716404}
   - {fileID: 1204517478}
   tileHalfWidth: 0.5
+  behindTileHeightRatio: 0.65
+  behindTileDelay: 0.04
 --- !u!4 &1588974011
 Transform:
   m_ObjectHideFlags: 0
@@ -4662,6 +4808,9 @@ MonoBehaviour:
   springDamping: 14
   maxRecoilDepth: 0.35
   wallImpactRecoil: 2.2
+  bounceMinSpeed: 4.8
+  wallBounceBackImpulse: 6.5
+  wallBounceLockSeconds: 0.12
   defaultLaunchHeight: 1.6
   launchDuration: 0.4
 --- !u!1 &1661600588
@@ -5011,9 +5160,67 @@ MonoBehaviour:
   - {fileID: -74106206, guid: c6a2dbb0a75ca8948b90b11c4b00a2ca, type: 3}
   - {fileID: -794706972, guid: c6a2dbb0a75ca8948b90b11c4b00a2ca, type: 3}
   - {fileID: 1225808625, guid: c6a2dbb0a75ca8948b90b11c4b00a2ca, type: 3}
+  jumpWeaponSprites:
+  - {fileID: 1919151620, guid: 8c26a8f0f1750494f88f763080537c48, type: 3}
+  - {fileID: -1517847878, guid: 8c26a8f0f1750494f88f763080537c48, type: 3}
+  - {fileID: 279594692, guid: 8c26a8f0f1750494f88f763080537c48, type: 3}
+  - {fileID: 879144778, guid: 8c26a8f0f1750494f88f763080537c48, type: 3}
+  landWeaponSprites:
+  - {fileID: -908971957, guid: 8c26a8f0f1750494f88f763080537c48, type: 3}
+  - {fileID: -1402186362, guid: 8c26a8f0f1750494f88f763080537c48, type: 3}
+  - {fileID: 1225564184, guid: 8c26a8f0f1750494f88f763080537c48, type: 3}
+  wallBounceWeaponSprites:
+  - {fileID: -1248930298, guid: 8c26a8f0f1750494f88f763080537c48, type: 3}
+  - {fileID: -555679983, guid: 8c26a8f0f1750494f88f763080537c48, type: 3}
+  - {fileID: 684772196, guid: 8c26a8f0f1750494f88f763080537c48, type: 3}
   idleFps: 8
   walkFps: 9
   runFps: 14
+  jumpFps: 12
+  landFps: 16
+  playerHitbox: {fileID: 967395195}
+  attackBufferTime: 0.16
+  combo1Sprites:
+  - {fileID: 597026292, guid: 810e5215faa1c454697f08246d5e4264, type: 3}
+  - {fileID: -335304107, guid: 810e5215faa1c454697f08246d5e4264, type: 3}
+  - {fileID: -1558097018, guid: 810e5215faa1c454697f08246d5e4264, type: 3}
+  - {fileID: -1792854118, guid: 810e5215faa1c454697f08246d5e4264, type: 3}
+  - {fileID: -1963893099, guid: 810e5215faa1c454697f08246d5e4264, type: 3}
+  combo2Sprites:
+  - {fileID: -1162372905, guid: 810e5215faa1c454697f08246d5e4264, type: 3}
+  - {fileID: -250984393, guid: 810e5215faa1c454697f08246d5e4264, type: 3}
+  - {fileID: 1346565134, guid: 810e5215faa1c454697f08246d5e4264, type: 3}
+  - {fileID: -1608105969, guid: 810e5215faa1c454697f08246d5e4264, type: 3}
+  - {fileID: 1532436343, guid: 810e5215faa1c454697f08246d5e4264, type: 3}
+  combo3Sprites:
+  - {fileID: -530748039, guid: 810e5215faa1c454697f08246d5e4264, type: 3}
+  - {fileID: 1707386494, guid: 810e5215faa1c454697f08246d5e4264, type: 3}
+  - {fileID: 2084478894, guid: 810e5215faa1c454697f08246d5e4264, type: 3}
+  - {fileID: -580430613, guid: 810e5215faa1c454697f08246d5e4264, type: 3}
+  - {fileID: 416524861, guid: 810e5215faa1c454697f08246d5e4264, type: 3}
+  - {fileID: 53335196, guid: 810e5215faa1c454697f08246d5e4264, type: 3}
+  comboSteps:
+  - duration: 0.26
+    activeStartNormalized: 0.25
+    activeEndNormalized: 0.65
+    forwardStepImpulse: 3.2
+    damage: 1
+    knockback: {x: 2.5, y: 0}
+    animFps: 18
+  - duration: 0.28
+    activeStartNormalized: 0.25
+    activeEndNormalized: 0.65
+    forwardStepImpulse: 3.8
+    damage: 1
+    knockback: {x: 3, y: 0.5}
+    animFps: 18
+  - duration: 0.36
+    activeStartNormalized: 0.3
+    activeEndNormalized: 0.72
+    forwardStepImpulse: 5
+    damage: 2
+    knockback: {x: 5.5, y: 1.5}
+    animFps: 16
   inputActions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!50 &1721064233
 Rigidbody2D:
@@ -5159,7 +5366,8 @@ Transform:
   m_LocalPosition: {x: -4, y: -2.042, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 967395197}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1721064237
@@ -5385,6 +5593,9 @@ MonoBehaviour:
   springDamping: 14
   maxRecoilDepth: 0.35
   wallImpactRecoil: 2.2
+  bounceMinSpeed: 4.8
+  wallBounceBackImpulse: 6.5
+  wallBounceLockSeconds: 0.12
   defaultLaunchHeight: 1.6
   launchDuration: 0.4
 --- !u!1 &1784229495
@@ -5545,6 +5756,9 @@ MonoBehaviour:
   springDamping: 14
   maxRecoilDepth: 0.35
   wallImpactRecoil: 2.2
+  bounceMinSpeed: 4.8
+  wallBounceBackImpulse: 6.5
+  wallBounceLockSeconds: 0.12
   defaultLaunchHeight: 1.6
   launchDuration: 0.4
 --- !u!1 &1945868522
@@ -5705,6 +5919,9 @@ MonoBehaviour:
   springDamping: 14
   maxRecoilDepth: 0.35
   wallImpactRecoil: 2.2
+  bounceMinSpeed: 4.8
+  wallBounceBackImpulse: 6.5
+  wallBounceLockSeconds: 0.12
   defaultLaunchHeight: 1.6
   launchDuration: 0.4
 --- !u!1 &1952846099
@@ -6047,6 +6264,9 @@ MonoBehaviour:
   springDamping: 14
   maxRecoilDepth: 0.35
   wallImpactRecoil: 2.2
+  bounceMinSpeed: 4.8
+  wallBounceBackImpulse: 6.5
+  wallBounceLockSeconds: 0.12
   defaultLaunchHeight: 1.6
   launchDuration: 0.4
 --- !u!1 &2089475559

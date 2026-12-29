@@ -1,0 +1,575 @@
+fileFormatVersion: 2
+guid: 810e5215faa1c454697f08246d5e4264
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6448502665437728855
+    second: Base_Character_Attack_combo_background_removed_0
+  - first:
+      213: -2040728071839459467
+    second: Base_Character_Attack_combo_background_removed_1
+  - first:
+      213: -7116425113008948620
+    second: Base_Character_Attack_combo_background_removed_2
+  - first:
+      213: 8263720856865814137
+    second: Base_Character_Attack_combo_background_removed_3
+  - first:
+      213: 966399523024879423
+    second: Base_Character_Attack_combo_background_removed_4
+  - first:
+      213: -4085738462524277522
+    second: Base_Character_Attack_combo_background_removed_5
+  - first:
+      213: -8276214701672132601
+    second: Base_Character_Attack_combo_background_removed_6
+  - first:
+      213: 21565586507317300
+    second: Base_Character_Attack_combo_background_removed_7
+  - first:
+      213: -1245593209354095608
+    second: Base_Character_Attack_combo_background_removed_8
+  - first:
+      213: 2686203839557184645
+    second: Base_Character_Attack_combo_background_removed_9
+  - first:
+      213: 3110294885053513925
+    second: Base_Character_Attack_combo_background_removed_10
+  - first:
+      213: 4692199444648435499
+    second: Base_Character_Attack_combo_background_removed_11
+  - first:
+      213: -8359264923453008643
+    second: Base_Character_Attack_combo_background_removed_12
+  - first:
+      213: 3016557559343193823
+    second: Base_Character_Attack_combo_background_removed_13
+  - first:
+      213: 236945058255317378
+    second: Base_Character_Attack_combo_background_removed_14
+  - first:
+      213: 7477304524449447417
+    second: Base_Character_Attack_combo_background_removed_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Combo1_Slash_0
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 533
+        width: 115
+        height: 137
+      alignment: 9
+      pivot: {x: 0.47391304, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aab70c0702147e743be69cf5164efc97
+      internalID: 597026292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Combo1_Slash_1
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 534
+        width: 121
+        height: 136
+      alignment: 9
+      pivot: {x: 0.4214876, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b42ec814a9144064e8d9559168361925
+      internalID: -335304107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Combo1_Slash_2
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 534
+        width: 128
+        height: 136
+      alignment: 9
+      pivot: {x: 0.54296875, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20d0c58bab6bd4444a01b10c23d885eb
+      internalID: -1558097018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Combo1_Slash_3
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 534
+        width: 114
+        height: 136
+      alignment: 9
+      pivot: {x: 0.49561402, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48e00a59e2e8fd84eaa1ef906d72d590
+      internalID: -1792854118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Combo1_Slash_4
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 532
+        width: 93
+        height: 138
+      alignment: 9
+      pivot: {x: 0.4032258, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d74cc83cee83264880e239aca98a029
+      internalID: -1963893099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Combo2_Slash_0
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 310
+        width: 110
+        height: 149
+      alignment: 9
+      pivot: {x: 0.74545455, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1e528da35086e8418c65aaed5f07a19
+      internalID: -1162372905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Combo2_Slash_1
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 312
+        width: 117
+        height: 147
+      alignment: 9
+      pivot: {x: 0.5854701, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6d992c0d134a964e82c940e03b79d8a
+      internalID: -250984393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Combo2_Slash_2
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 312
+        width: 117
+        height: 147
+      alignment: 9
+      pivot: {x: 0.508547, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef4c024dd55a339498057d1f0ff1824e
+      internalID: 1346565134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Combo2_Slash_3
+      rect:
+        serializedVersion: 2
+        x: 628
+        y: 312
+        width: 106
+        height: 147
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2352fa1d8686544b8a5db59b0c58be7
+      internalID: -1608105969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Combo2_Slash_4
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 309
+        width: 93
+        height: 150
+      alignment: 9
+      pivot: {x: 0.4032258, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 271542a5e856d8b46b178001da3319ae
+      internalID: 1532436343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Combo3_Smash_0
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 53
+        width: 86
+        height: 151
+      alignment: 9
+      pivot: {x: 0.4883721, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cadafd2db96fef74e96c6a1385f68ad4
+      internalID: -530748039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Combo3_Smash_1
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 53
+        width: 104
+        height: 151
+      alignment: 9
+      pivot: {x: 0.4375, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1aafae38240c414499103118c8f9b447
+      internalID: 1707386494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Combo3_Smash_2
+      rect:
+        serializedVersion: 2
+        x: 469
+        y: 54
+        width: 126
+        height: 150
+      alignment: 9
+      pivot: {x: 0.51984125, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11de54fb87729384c89a388372c7a379
+      internalID: 2084478894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Combo3_Smash_3
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 52
+        width: 137
+        height: 152
+      alignment: 9
+      pivot: {x: 0.54379565, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80be75410fc2d1d43b50c0fe4ec1f229
+      internalID: -580430613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Combo3_Smash_4
+      rect:
+        serializedVersion: 2
+        x: 769
+        y: 53
+        width: 114
+        height: 151
+      alignment: 9
+      pivot: {x: 0.49561402, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 967d43c5e5704254ab04768dc0dbf4b8
+      internalID: 416524861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Combo3_Smash_5
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 65
+        width: 93
+        height: 139
+      alignment: 9
+      pivot: {x: 0.4139785, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f44bf4b4bf08c5f41933217f9effbb37
+      internalID: 53335196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 79dc9142170b7dd44b086bec06464d81
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Base_Character_Attack_combo_background_removed_0: 6448502665437728855
+      Base_Character_Attack_combo_background_removed_1: -2040728071839459467
+      Base_Character_Attack_combo_background_removed_10: 3110294885053513925
+      Base_Character_Attack_combo_background_removed_11: 4692199444648435499
+      Base_Character_Attack_combo_background_removed_12: -8359264923453008643
+      Base_Character_Attack_combo_background_removed_13: 3016557559343193823
+      Base_Character_Attack_combo_background_removed_14: 236945058255317378
+      Base_Character_Attack_combo_background_removed_15: 7477304524449447417
+      Base_Character_Attack_combo_background_removed_2: -7116425113008948620
+      Base_Character_Attack_combo_background_removed_3: 8263720856865814137
+      Base_Character_Attack_combo_background_removed_4: 966399523024879423
+      Base_Character_Attack_combo_background_removed_5: -4085738462524277522
+      Base_Character_Attack_combo_background_removed_6: -8276214701672132601
+      Base_Character_Attack_combo_background_removed_7: 21565586507317300
+      Base_Character_Attack_combo_background_removed_8: -1245593209354095608
+      Base_Character_Attack_combo_background_removed_9: 2686203839557184645
+      Combo1_Slash_0: 597026292
+      Combo1_Slash_1: -335304107
+      Combo1_Slash_2: -1558097018
+      Combo1_Slash_3: -1792854118
+      Combo1_Slash_4: -1963893099
+      Combo2_Slash_0: -1162372905
+      Combo2_Slash_1: -250984393
+      Combo2_Slash_2: 1346565134
+      Combo2_Slash_3: -1608105969
+      Combo2_Slash_4: 1532436343
+      Combo3_Smash_0: -530748039
+      Combo3_Smash_1: 1707386494
+      Combo3_Smash_2: 2084478894
+      Combo3_Smash_3: -580430613
+      Combo3_Smash_4: 416524861
+      Combo3_Smash_5: 53335196
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

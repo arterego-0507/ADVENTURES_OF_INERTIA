@@ -1,0 +1,656 @@
+fileFormatVersion: 2
+guid: 8c26a8f0f1750494f88f763080537c48
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -9199284938422926047
+    second: BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_0
+  - first:
+      213: -3360817017501963654
+    second: BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_1
+  - first:
+      213: 8335377444920913642
+    second: BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_2
+  - first:
+      213: -3868775987240881126
+    second: BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_3
+  - first:
+      213: -6036477245251086575
+    second: BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_4
+  - first:
+      213: 7725660337619567193
+    second: BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_5
+  - first:
+      213: -4094538686782559241
+    second: BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_6
+  - first:
+      213: 8643087387813809563
+    second: BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_7
+  - first:
+      213: -4428405435681143141
+    second: BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_8
+  - first:
+      213: 7356260821376844387
+    second: BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_9
+  - first:
+      213: -7355391675288406618
+    second: BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_10
+  - first:
+      213: -8220629286918979460
+    second: BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_11
+  - first:
+      213: -3390916241632291904
+    second: BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_12
+  - first:
+      213: 514177431745655121
+    second: BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_13
+  - first:
+      213: -5447354264475772921
+    second: BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_14
+  - first:
+      213: 3019531151003293920
+    second: BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_15
+  - first:
+      213: 2291690960571618768
+    second: BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_16
+  - first:
+      213: 710091736557082978
+    second: BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_17
+  - first:
+      213: -6752295973824292785
+    second: BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Jump_Weapon_0
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 538
+        width: 97
+        height: 158
+      alignment: 9
+      pivot: {x: 0.46907216, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85516b0a2a29e3546bf0376705af3535
+      internalID: 1919151620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump_Weapon_1
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 536
+        width: 100
+        height: 160
+      alignment: 9
+      pivot: {x: 0.575, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40191b36632309e4a8a86e2faebf05d5
+      internalID: -1517847878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump_Weapon_2
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 567
+        width: 101
+        height: 129
+      alignment: 9
+      pivot: {x: 0.54950494, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e68006fba9cbc54bb419c5502fad39e
+      internalID: 279594692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jump_Weapon_3
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 542
+        width: 106
+        height: 154
+      alignment: 9
+      pivot: {x: 0.6226415, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e0151fd73c132344ab7107a125b94e6
+      internalID: 879144778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Land_Weapon_0
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 367
+        width: 98
+        height: 141
+      alignment: 9
+      pivot: {x: 0.48979592, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f0dd8bd4894e32429e015c304145f70
+      internalID: -908971957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Land_Weapon_1
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 366
+        width: 88
+        height: 142
+      alignment: 9
+      pivot: {x: 0.4943182, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72c02775945d4f7459fa577f590e941b
+      internalID: -1402186362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Land_Weapon_2
+      rect:
+        serializedVersion: 2
+        x: 501
+        y: 367
+        width: 93
+        height: 141
+      alignment: 9
+      pivot: {x: 0.3655914, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29b2af5ebf9a8cb42bec5169b3a04d7c
+      internalID: 1225564184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WallBounce_Weapon_0
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 369
+        width: 88
+        height: 139
+      alignment: 9
+      pivot: {x: 0.4943182, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0bd3c49d46444e7449d23a066d929430
+      internalID: -1248930298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WallBounce_Weapon_1
+      rect:
+        serializedVersion: 2
+        x: 903
+        y: 373
+        width: 102
+        height: 135
+      alignment: 9
+      pivot: {x: 0.5637255, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc88def99bd37594b9becc3a0b9ab735
+      internalID: -555679983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WallBounce_Weapon_2
+      rect:
+        serializedVersion: 2
+        x: 1023
+        y: 386
+        width: 96
+        height: 122
+      alignment: 9
+      pivot: {x: 0.46354166, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3852d87c3dd6ab49b2b5b79c1fdbbc0
+      internalID: 684772196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dash_Slide_Weapon_0
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 206
+        width: 110
+        height: 131
+      alignment: 9
+      pivot: {x: 0.6181818, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2563f95e389a5e4478287d6a00de67a7
+      internalID: 1007593322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dash_Slide_Weapon_1
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 201
+        width: 117
+        height: 136
+      alignment: 9
+      pivot: {x: 0.23076923, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f650fb3a7c9a64641a49170525a3a21d
+      internalID: 1992336739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dash_Slide_Weapon_2
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 202
+        width: 128
+        height: 135
+      alignment: 9
+      pivot: {x: 0.765625, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5edbf2d06f6e25246a400ba452f0f439
+      internalID: -435088436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dash_Slide_Weapon_3
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 203
+        width: 93
+        height: 134
+      alignment: 9
+      pivot: {x: 0.52150536, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72fc21ed4b2e4584a966d7ba4644df74
+      internalID: -608133855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dodge_Backflip_Weapon_0
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 41
+        width: 101
+        height: 142
+      alignment: 9
+      pivot: {x: 0.7128713, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffb1779497a38d448bbcb7650e76ef60
+      internalID: 1155562002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dodge_Backflip_Weapon_1
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 45
+        width: 109
+        height: 138
+      alignment: 9
+      pivot: {x: 0.38073394, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1d12c9b30fc7a545ae613b71df82290
+      internalID: -2070131804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dodge_Backflip_Weapon_2
+      rect:
+        serializedVersion: 2
+        x: 493
+        y: 46
+        width: 102
+        height: 137
+      alignment: 9
+      pivot: {x: 0.2990196, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9a0b0528db67f44288b2c9bce6c047c
+      internalID: -52651796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dodge_Backflip_Weapon_3
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 41
+        width: 102
+        height: 142
+      alignment: 9
+      pivot: {x: 0.6617647, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4f49dc43e223f04fbf9a17ca4703629
+      internalID: -2061620199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dodge_Backflip_Weapon_4
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 38
+        width: 93
+        height: 145
+      alignment: 9
+      pivot: {x: 0.39784947, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46e61896d2ee8e24c80c4975e30b0d55
+      internalID: 864249963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 252f44821226f4643abb310cd64e06d6
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_0: -9199284938422926047
+      BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_1: -3360817017501963654
+      BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_10: -7355391675288406618
+      BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_11: -8220629286918979460
+      BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_12: -3390916241632291904
+      BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_13: 514177431745655121
+      BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_14: -5447354264475772921
+      BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_15: 3019531151003293920
+      BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_16: 2291690960571618768
+      BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_17: 710091736557082978
+      BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_18: -6752295973824292785
+      BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_2: 8335377444920913642
+      BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_3: -3868775987240881126
+      BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_4: -6036477245251086575
+      BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_5: 7725660337619567193
+      BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_6: -4094538686782559241
+      BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_7: 8643087387813809563
+      BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_8: -4428405435681143141
+      BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed_9: 7356260821376844387
+      Dash_Slide_Weapon_0: 1007593322
+      Dash_Slide_Weapon_1: 1992336739
+      Dash_Slide_Weapon_2: -435088436
+      Dash_Slide_Weapon_3: -608133855
+      Dodge_Backflip_Weapon_0: 1155562002
+      Dodge_Backflip_Weapon_1: -2070131804
+      Dodge_Backflip_Weapon_2: -52651796
+      Dodge_Backflip_Weapon_3: -2061620199
+      Dodge_Backflip_Weapon_4: 864249963
+      Jump_Weapon_0: 1919151620
+      Jump_Weapon_1: -1517847878
+      Jump_Weapon_2: 279594692
+      Jump_Weapon_3: 879144778
+      Land_Weapon_0: -908971957
+      Land_Weapon_1: -1402186362
+      Land_Weapon_2: 1225564184
+      WallBounce_Weapon_0: -1248930298
+      WallBounce_Weapon_1: -555679983
+      WallBounce_Weapon_2: 684772196
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -108,7 +108,10 @@ namespace AdventuresOfInertia.Arena
             rb.AddForce(reactionAxis * (rb.mass * wallBounceBackImpulse), ForceMode2D.Impulse);
 
             if (rb.TryGetComponent<IKnockbackReceiver>(out var receiver))
-                receiver.ApplyHorizontalLock(wallBounceLockSeconds);
+            {
+                int awayDir = reactionAxis.x >= 0f ? 1 : -1;
+                receiver.OnWallBounce(awayDir, wallBounceLockSeconds);
+            }
         }
 
         private void UpdateLaunchArc(float dt)

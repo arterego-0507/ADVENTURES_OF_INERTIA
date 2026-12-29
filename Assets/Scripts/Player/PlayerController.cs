@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 namespace AdventuresOfInertia.Player
 {
     /// <summary>
-    /// Controls Inertia's weaponized locomotion (Idle, Walk, Run), jump feel, input buffering, and floor recoil.
+    /// Controls Inertia's locomotion, jump physics, wall bounce, and ground 3-slash combo.
     /// </summary>
     [RequireComponent(typeof(BoxCollider2D))]
     public class PlayerController : CharacterMotorBase, IKnockbackReceiver
@@ -39,13 +39,31 @@ namespace AdventuresOfInertia.Player
         [SerializeField] private float footHalfWidth = 0.28f;
         [SerializeField] private LayerMask groundLayer = ~0;
 
-        [Header("Weaponized Animation")]
+        [Header("Weaponized Locomotion Sprites")]
         [SerializeField] private SpriteFrameAnimator spriteAnimator;
         [SerializeField] private Sprite[] idleWeaponSprites;
         [SerializeField] private Sprite[] runWeaponSprites;
+        [SerializeField] private Sprite[] jumpWeaponSprites;
+        [SerializeField] private Sprite[] landWeaponSprites;
+        [SerializeField] private Sprite[] wallBounceWeaponSprites;
         [SerializeField] private float idleFps = 8f;
         [SerializeField] private float walkFps = 9f;
         [SerializeField] private float runFps = 14f;
+        [SerializeField] private float jumpFps = 12f;
+        [SerializeField] private float landFps = 16f;
+
+        [Header("Ground 3-Slash Combo")]
+        [SerializeField] private PlayerHitbox playerHitbox;
+        [SerializeField] private float attackBufferTime = 0.16f;
+        [SerializeField] private Sprite[] combo1Sprites;
+        [SerializeField] private Sprite[] combo2Sprites;
+        [SerializeField] private Sprite[] combo3Sprites;
+        [SerializeField] private ComboStepConfig[] comboSteps = new ComboStepConfig[]
+        {
+            new ComboStepConfig { duration = 0.26f, activeStartNormalized = 0.25f, activeEndNormalized = 0.65f, forwardStepImpulse = 3.2f, damage = 1, knockback = new Vector2(2.5f, 0f), animFps = 18f },
+            new ComboStepConfig { duration = 0.28f, activeStartNormalized = 0.25f, activeEndNormalized = 0.65f, forwardStepImpulse = 3.8f, damage = 1, knockback = new Vector2(3.0f, 0.5f), animFps = 18f },
+            new ComboStepConfig { duration = 0.36f, activeStartNormalized = 0.30f, activeEndNormalized = 0.72f, forwardStepImpulse = 5.0f, damage = 2, knockback = new Vector2(5.5f, 1.5f), animFps = 16f }
+        };
 
         [Header("Input")]
         [SerializeField] private InputActionAsset inputActions;
@@ -55,9 +73,11 @@ namespace AdventuresOfInertia.Player
         private InputAction _moveAction;
         private InputAction _jumpAction;
         private InputAction _sprintAction;
+        private InputAction _attackAction;
 
         private float _coyoteTimer;
         private float _jumpBufferTimer;
+        private float _attackBufferTimer;
         private float _horizontalLockTimer;
         private bool _hasManualInputOverride;
         private bool _manualSprint;
@@ -69,15 +89,20 @@ namespace AdventuresOfInertia.Player
         public PlayerJumpState JumpState { get; private set; }
         public PlayerFallState FallState { get; private set; }
         public PlayerLandState LandState { get; private set; }
+        public PlayerWallBounceState WallBounceState { get; private set; }
+        public PlayerGroundComboState AttackState { get; private set; }
 
         public float MoveInputX { get; private set; }
         public bool IsRunning { get; private set; }
         public bool IsGrounded { get; private set; }
         public bool HasCoyoteTime => _coyoteTimer > 0f;
+        public bool IsHorizontalLocked => _horizontalLockTimer > 0f;
         public float WalkSpeed => walkSpeed;
         public float RunSpeed => moveSpeed;
         public float VerticalVelocity => Rb != null ? Rb.linearVelocity.y : 0f;
         public float LandRecoveryDuration => landRecoveryDuration;
+        public PlayerHitbox Hitbox => playerHitbox;
+        public int ComboStepCount => comboSteps != null ? comboSteps.Length : 0;
         public PlayerMovementStateId CurrentStateId => (_stateMachine.CurrentState as PlayerStateBase)?.StateId ?? PlayerMovementStateId.Idle;
 
         public static float ComputeGravity(float height, float apexTime) =>
@@ -107,6 +132,8 @@ namespace AdventuresOfInertia.Player
 
             if (spriteAnimator == null)
                 spriteAnimator = GetComponent<SpriteFrameAnimator>();
+            if (playerHitbox == null)
+                playerHitbox = GetComponentInChildren<PlayerHitbox>();
 
             IdleState = new PlayerIdleState(this, _stateMachine);
             WalkState = new PlayerWalkState(this, _stateMachine);
@@ -114,6 +141,8 @@ namespace AdventuresOfInertia.Player
             JumpState = new PlayerJumpState(this, _stateMachine);
             FallState = new PlayerFallState(this, _stateMachine);
             LandState = new PlayerLandState(this, _stateMachine);
+            WallBounceState = new PlayerWallBounceState(this, _stateMachine);
+            AttackState = new PlayerGroundComboState(this, _stateMachine);
 
             _stateMachine.Initialize(IdleState);
             BindInputs();
@@ -124,6 +153,7 @@ namespace AdventuresOfInertia.Player
             _moveAction?.Enable();
             _jumpAction?.Enable();
             _sprintAction?.Enable();
+            _attackAction?.Enable();
         }
 
         private void OnDisable()
@@ -131,6 +161,7 @@ namespace AdventuresOfInertia.Player
             _moveAction?.Disable();
             _jumpAction?.Disable();
             _sprintAction?.Disable();
+            _attackAction?.Disable();
         }
 
         private void OnApplicationFocus(bool hasFocus)
@@ -140,6 +171,7 @@ namespace AdventuresOfInertia.Player
                 MoveInputX = 0f;
                 IsRunning = false;
                 _jumpBufferTimer = 0f;
+                _attackBufferTimer = 0f;
             }
         }
 
@@ -158,6 +190,7 @@ namespace AdventuresOfInertia.Player
         }
 
         public void SetArenaController(ArenaController arena) => arenaController = arena;
+        public void SetHitbox(PlayerHitbox hitbox) => playerHitbox = hitbox;
 
         public void SetManualInput(float moveX, bool sprint = true)
         {
@@ -168,6 +201,7 @@ namespace AdventuresOfInertia.Player
         }
 
         public void RequestJump() => _jumpBufferTimer = jumpBufferTime;
+        public void RequestAttack() => _attackBufferTimer = attackBufferTime;
 
         public void ReleaseJump()
         {
@@ -185,6 +219,15 @@ namespace AdventuresOfInertia.Player
             return true;
         }
 
+        public bool TryConsumeBufferedAttack()
+        {
+            if (_attackBufferTimer <= 0f)
+                return false;
+
+            _attackBufferTimer = 0f;
+            return true;
+        }
+
         public void ExecuteJumpLaunch()
         {
             float launchSpeed = ComputeLaunchSpeed(jumpHeight, timeToApex) * bounceScale;
@@ -197,9 +240,20 @@ namespace AdventuresOfInertia.Player
                 arenaController.NotifyJumpAt(transform.position.x, footHalfWidth, FacingDirection, jumpHeight * tileLaunchHeightFactor);
         }
 
-        public void ApplyHorizontalLock(float duration)
-        {
+        public void ApplyHorizontalLock(float duration) =>
             _horizontalLockTimer = Mathf.Max(_horizontalLockTimer, duration);
+
+        public void OnWallBounce(int awayFacingDir, float lockDuration)
+        {
+            ApplyHorizontalLock(lockDuration);
+            SetFacing(awayFacingDir);
+            _stateMachine.ChangeState(WallBounceState);
+        }
+
+        public void ApplyForwardStepImpulse(float impulse)
+        {
+            if (Rb == null || Mathf.Abs(impulse) < 0.001f) return;
+            Rb.AddForce(Vector2.right * (FacingDirection * Rb.mass * impulse), ForceMode2D.Impulse);
         }
 
         public void SetGravityEnabled(bool enabled)
@@ -238,9 +292,40 @@ namespace AdventuresOfInertia.Player
             Rb.AddForce(Vector2.right * (dv / Mathf.Max(0.0001f, dt) * Rb.mass), ForceMode2D.Force);
         }
 
+        public ComboStepConfig GetComboConfig(int index) =>
+            comboSteps[Mathf.Clamp(index, 0, comboSteps.Length - 1)];
+
         public void PlayIdleAnim() => spriteAnimator?.Play(idleWeaponSprites, idleFps, true);
         public void PlayWalkAnim() => spriteAnimator?.Play(runWeaponSprites, walkFps, true);
         public void PlayRunAnim() => spriteAnimator?.Play(runWeaponSprites, runFps, true);
+        public void PlayJumpLaunchAnim() => spriteAnimator?.Play(jumpWeaponSprites, jumpFps, false);
+        public void PlayFallAnim()
+        {
+            if (jumpWeaponSprites != null && jumpWeaponSprites.Length > 0)
+                spriteAnimator?.PlaySingleFrame(jumpWeaponSprites[jumpWeaponSprites.Length - 1]);
+        }
+        public void PlayLandAnim() => spriteAnimator?.Play(landWeaponSprites, landFps, false);
+
+        public void PlayWallBounceFrame()
+        {
+            if (wallBounceWeaponSprites == null || wallBounceWeaponSprites.Length == 0)
+                return;
+
+            // Ground wall-hit uses Frame 1 (index 0); mid-air wall-bounce uses Frame 3 (index 2).
+            int idx = (!IsGrounded && wallBounceWeaponSprites.Length >= 3) ? 2 : 0;
+            spriteAnimator?.PlaySingleFrame(wallBounceWeaponSprites[idx]);
+        }
+
+        public void PlayComboAnim(int comboIndex, float fps)
+        {
+            Sprite[] clip = comboIndex switch
+            {
+                0 => combo1Sprites,
+                1 => combo2Sprites,
+                _ => combo3Sprites
+            };
+            spriteAnimator?.Play(clip, fps, false);
+        }
 
         private void UpdateGroundAndTimers(float dt)
         {
@@ -282,6 +367,7 @@ namespace AdventuresOfInertia.Player
 
             _coyoteTimer = IsGrounded ? coyoteTime : Mathf.Max(0f, _coyoteTimer - dt);
             _jumpBufferTimer = Mathf.Max(0f, _jumpBufferTimer - dt);
+            _attackBufferTimer = Mathf.Max(0f, _attackBufferTimer - dt);
             _horizontalLockTimer = Mathf.Max(0f, _horizontalLockTimer - dt);
         }
 
@@ -294,12 +380,16 @@ namespace AdventuresOfInertia.Player
             _moveAction = playerMap.FindAction("Move", false);
             _jumpAction = playerMap.FindAction("Jump", false);
             _sprintAction = playerMap.FindAction("Sprint", false);
+            _attackAction = playerMap.FindAction("Attack", false);
 
             if (_jumpAction != null)
             {
                 _jumpAction.started += _ => RequestJump();
                 _jumpAction.canceled += _ => ReleaseJump();
             }
+
+            if (_attackAction != null)
+                _attackAction.started += _ => RequestAttack();
         }
 
         private void ReadInputActions()

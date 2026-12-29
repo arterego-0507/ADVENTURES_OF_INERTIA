@@ -22,6 +22,15 @@ namespace AdventuresOfInertia.Core
                 targetRenderer = GetComponentInChildren<SpriteRenderer>();
         }
 
+        public void PlaySingleFrame(Sprite sprite)
+        {
+            if (sprite == null || targetRenderer == null)
+                return;
+
+            _activeFrames = null;
+            targetRenderer.sprite = sprite;
+        }
+
         public void Play(Sprite[] frames, float fps = -1f, bool loop = true)
         {
             if (frames == null || frames.Length == 0 || targetRenderer == null)

@@ -48,3 +48,16 @@
   * EditMode: **3/3 Passed**
   * PlayMode: **7/7 Passed** (`HorizontalInput_MovesPlayerAndFlipsFacing`, `StepAndJump_DipsTileOnStepAndBouncesOnJump`, `StraddledJump_LiftsForwardTileHigherThanBehindTile`, `StraddleTwoTiles_DipsBothTilesSmoothly`, `WalkAcrossMultipleDippingTiles_DoesNotGetStuckOnTileSeams`, `WallBounceTile_RecoilsIntoWallOnImpact`, `WallJump_DoesNotAllowInfiniteClimbOutOfArena`)
   * Manual Test Cases: **3/3 Passed** (Straddled asymmetric jump lift, Sprint wall bounce-back, Walk wall stop).
+
+## Phase 3 (`3.locomotion-ground`) — Steps 2–4: Jump/Land/WallBounce Sprites & Ground 3-Slash Combo
+* **Sprites Sliced (`BaseCharacterSpriteSlicer.cs`):**
+  * `BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed.png` → `Jump_Weapon_0..3`, `Land_Weapon_0..2`, `WallBounce_Weapon_0..2`, `Dash_Slide_Weapon_0..3`, `Dodge_Backflip_Weapon_0..4`
+  * `Base_Character_Attack_combo_background_removed.png` → `Combo1_Slash_0..4`, `Combo2_Slash_0..4`, `Combo3_Smash_0..5`
+* **Code & Architecture:**
+  * `Assets/Scripts/Core/IHitboxReceiver.cs` & `Assets/Scripts/Player/PlayerHitbox.cs` (active-frame trigger hitbox, single-hit-per-swing guard)
+  * `Assets/Scripts/Player/PlayerGroundComboState.cs` (buffered 3-slash combo, forward step impulse, run momentum preserved)
+  * `Assets/Scripts/Player/PlayerMovementStates.cs` & `PlayerController.cs` (Jump/Fall/Land/WallBounce Frame 1 & Frame 3 + turn-around, `Player/Attack` binding)
+  * `Assets/Scenes/SampleScene.unity` (wired `PlayerHitbox` and all new sprite arrays on `Inertia`)
+* **Tests (Live Unity Editor):**
+  * EditMode: **4/4 Passed** (`BaseSetupSmokeTests`, `PlayerComboTests`, `StateMachineTests` ×2)
+  * PlayMode: **9/9 Passed** (`PlayerComboPlayModeTests` ×2, `PlayerMovementTests` ×7)

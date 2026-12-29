@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEditor.U2D.Sprites;
@@ -6,25 +7,62 @@ using UnityEngine;
 namespace AdventuresOfInertia.Editor
 {
     /// <summary>
-    /// Slices the BaseCharacter Idle/Run sheet using alpha-projection bounding boxes
-    /// with bottom-center pivots so every frame stays grounded.
+    /// Slices BaseCharacter sheets using alpha-projection bounding boxes,
+    /// bottom-flush foot alignment (0 px bottom padding), and head-centered X pivots.
     /// </summary>
     public static class BaseCharacterSpriteSlicer
     {
-        private const string SheetPath = "Assets/Art/Sprites/BaseCharacter/BaseCharacter_Idle_Run_Sheet-background-removed.png";
+        private const string IdleRunPath = "Assets/Art/Sprites/BaseCharacter/BaseCharacter_Idle_Run_Sheet-background-removed.png";
+        private const string MovementExtraPath = "Assets/Art/Sprites/BaseCharacter/BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed.png";
+        private const string GroundComboPath = "Assets/Art/Sprites/BaseCharacter/Base_Character_Attack_combo_background_removed.png";
+
         private const byte AlphaThreshold = 15;
         private const byte BottomAlphaThreshold = 100;
         private const int PaddingPx = 2;
-        private const int MinBandHeight = 20;
+        private const int MinBandHeight = 18;
         private const int MinSpriteWidth = 15;
+
+        [MenuItem("Inertia/Art/Slice All Character Sheets")]
+        public static void SliceAllSheets()
+        {
+            SliceSheet();
+            SliceMovementExtraSheet();
+            SliceGroundComboSheet();
+        }
 
         [MenuItem("Inertia/Art/Slice Base Character Sheet")]
         public static void SliceSheet()
         {
-            var importer = AssetImporter.GetAtPath(SheetPath) as TextureImporter;
+            var rowNames = new[] { "Idle_Unarmed", "Run_Unarmed", "Idle_Weapon", "Run_Weapon" };
+            SliceTexture(IdleRunPath, 4, (r, c) => $"{rowNames[r]}_{c}");
+        }
+
+        [MenuItem("Inertia/Art/Slice Movement Extra Sheet")]
+        public static void SliceMovementExtraSheet()
+        {
+            SliceTexture(MovementExtraPath, 4, (r, c) => r switch
+            {
+                0 => $"Jump_Weapon_{c}",
+                1 => c < 3 ? $"Land_Weapon_{c}" : $"WallBounce_Weapon_{c - 3}",
+                2 => $"Dash_Slide_Weapon_{c}",
+                3 => $"Dodge_Backflip_Weapon_{c}",
+                _ => $"Extra_{r}_{c}"
+            });
+        }
+
+        [MenuItem("Inertia/Art/Slice Ground Combo Sheet")]
+        public static void SliceGroundComboSheet()
+        {
+            var rowNames = new[] { "Combo1_Slash", "Combo2_Slash", "Combo3_Smash" };
+            SliceTexture(GroundComboPath, 3, (r, c) => $"{rowNames[r]}_{c}");
+        }
+
+        private static void SliceTexture(string sheetPath, int expectedRows, Func<int, int, string> nameResolver)
+        {
+            var importer = AssetImporter.GetAtPath(sheetPath) as TextureImporter;
             if (importer == null)
             {
-                Debug.LogError($"TextureImporter not found at: {SheetPath}");
+                Debug.LogError($"TextureImporter not found at: {sheetPath}");
                 return;
             }
 
@@ -36,22 +74,18 @@ namespace AdventuresOfInertia.Editor
             importer.isReadable = true;
             importer.SaveAndReimport();
 
-            var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(SheetPath);
+            var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(sheetPath);
             Color32[] pixels = texture.GetPixels32();
             int w = texture.width;
             int h = texture.height;
 
-            // Detect 4 row bands top-to-bottom (Unity texture Y=0 is bottom)
             var rowBands = FindRowBandsTopDown(pixels, w, h);
-            if (rowBands.Count != 4)
-            {
-                Debug.LogWarning($"Expected 4 sprite rows, found {rowBands.Count}. Check transparency on {SheetPath}.");
-            }
+            if (rowBands.Count != expectedRows)
+                Debug.LogWarning($"Expected {expectedRows} sprite rows on {sheetPath}, found {rowBands.Count}.");
 
-            var rowNames = new[] { "Idle_Unarmed", "Run_Unarmed", "Idle_Weapon", "Run_Weapon" };
-            var rects = new List<SpriteRect>(28);
+            var rects = new List<SpriteRect>(32);
 
-            for (int r = 0; r < rowBands.Count && r < rowNames.Length; r++)
+            for (int r = 0; r < rowBands.Count && r < expectedRows; r++)
             {
                 var (topY, bottomY) = rowBands[r];
                 var colSpans = FindColumnSpans(pixels, w, h, topY, bottomY);
@@ -62,20 +96,18 @@ namespace AdventuresOfInertia.Editor
                     int x0 = Mathf.Max(0, minX - PaddingPx);
                     int x1 = Mathf.Min(w - 1, maxX + PaddingPx);
                     int yTop = Mathf.Max(0, topY - PaddingPx);
-                    // Tight bottom with 0 padding so pivot.y=0 sits flush on the feet (no floating gap).
                     int yBot = FindTightBottomY(pixels, w, h, minX, maxX, topY, bottomY);
 
                     int rectW = x1 - x0 + 1;
                     int rectH = yBot - yTop + 1;
                     int unityY = h - 1 - yBot;
 
-                    // Center X pivot on the head (top 38% of row) so weapon/leg extensions never cause horizontal jitter.
                     float headCenterX = FindHeadCenterX(pixels, w, h, minX, maxX, topY, bottomY);
                     float pivotX = Mathf.Clamp01((headCenterX - x0) / rectW);
 
                     rects.Add(new SpriteRect
                     {
-                        name = $"{rowNames[r]}_{c}",
+                        name = nameResolver(r, c),
                         spriteID = GUID.Generate(),
                         rect = new Rect(x0, unityY, rectW, rectH),
                         alignment = SpriteAlignment.Custom,
@@ -93,7 +125,7 @@ namespace AdventuresOfInertia.Editor
 
             importer.isReadable = prevReadable;
             importer.SaveAndReimport();
-            Debug.Log($"Sliced {rects.Count} alpha-bounded sprites on {SheetPath}.");
+            Debug.Log($"Sliced {rects.Count} alpha-bounded sprites on {sheetPath}.");
         }
 
         private static List<(int topY, int bottomY)> FindRowBandsTopDown(Color32[] pixels, int w, int h)
@@ -104,8 +136,7 @@ namespace AdventuresOfInertia.Editor
 
             for (int yTop = 0; yTop < h; yTop++)
             {
-                int unityY = h - 1 - yTop;
-                int rowOffset = unityY * w;
+                int rowOffset = (h - 1 - yTop) * w;
                 bool hasPixel = false;
                 for (int x = 0; x < w; x++)
                 {
@@ -146,8 +177,7 @@ namespace AdventuresOfInertia.Editor
                 bool hasPixel = false;
                 for (int yTop = topY; yTop <= bottomY; yTop++)
                 {
-                    int unityY = h - 1 - yTop;
-                    if (pixels[unityY * w + x].a > AlphaThreshold)
+                    if (pixels[(h - 1 - yTop) * w + x].a > AlphaThreshold)
                     {
                         hasPixel = true;
                         break;

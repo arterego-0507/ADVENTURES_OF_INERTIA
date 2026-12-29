@@ -6,5 +6,6 @@ namespace AdventuresOfInertia.Core
     public interface IKnockbackReceiver
     {
         void ApplyHorizontalLock(float duration);
+        void OnWallBounce(int awayFacingDir, float lockDuration);
     }
 }
