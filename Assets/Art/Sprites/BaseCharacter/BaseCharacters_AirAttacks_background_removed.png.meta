@@ -1,0 +1,386 @@
+fileFormatVersion: 2
+guid: a4aac0c75a973a34bbc5b2c4d32852b2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8879489228102985431
+    second: BaseCharacters_AirAttacks_background_removed_0
+  - first:
+      213: 798652067520227774
+    second: BaseCharacters_AirAttacks_background_removed_1
+  - first:
+      213: 4009771965054202773
+    second: BaseCharacters_AirAttacks_background_removed_2
+  - first:
+      213: 1158833956223458021
+    second: BaseCharacters_AirAttacks_background_removed_3
+  - first:
+      213: -3728734155089833447
+    second: BaseCharacters_AirAttacks_background_removed_4
+  - first:
+      213: -5006112070793174868
+    second: BaseCharacters_AirAttacks_background_removed_5
+  - first:
+      213: -538534891883424865
+    second: BaseCharacters_AirAttacks_background_removed_6
+  - first:
+      213: 1672297851716420395
+    second: BaseCharacters_AirAttacks_background_removed_7
+  - first:
+      213: 2236704458745385551
+    second: BaseCharacters_AirAttacks_background_removed_8
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 180
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: AirSlash1_0
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 417
+        width: 162
+        height: 218
+      alignment: 9
+      pivot: {x: 0.49691358, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39780eb159e87224f8e248939e092c24
+      internalID: -331982184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AirSlash1_1
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 423
+        width: 252
+        height: 212
+      alignment: 9
+      pivot: {x: 0.5992063, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee2df1fdf80b6c048a8193cfc5b944c0
+      internalID: 525220053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AirSlash1_2
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 417
+        width: 219
+        height: 218
+      alignment: 9
+      pivot: {x: 0.34018266, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9aa00732a6c967f4f8e6742d205e86a8
+      internalID: 1916586830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AirSlash1_3
+      rect:
+        serializedVersion: 2
+        x: 1027
+        y: 417
+        width: 149
+        height: 218
+      alignment: 9
+      pivot: {x: 0.5302013, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 934197e81b393664d975effb0a46628f
+      internalID: 649368229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AirSlash2_0
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 97
+        width: 168
+        height: 246
+      alignment: 9
+      pivot: {x: 0.49702382, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e01e8f15c2358ca448b2175f349b25f6
+      internalID: -1837884387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AirSlash2_1
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 117
+        width: 169
+        height: 226
+      alignment: 9
+      pivot: {x: 0.49408284, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0527c2be866dcd84d96f896a1cc72526
+      internalID: 1473963648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AirSlash2_2
+      rect:
+        serializedVersion: 2
+        x: 575
+        y: 99
+        width: 212
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5259434, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4a7f9232912ba64da6333c2a88453fa
+      internalID: -835337617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AirSlash2_3
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 105
+        width: 182
+        height: 238
+      alignment: 9
+      pivot: {x: 0.43956044, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27bb3b2e9a5974d4c921f7e1d56b3d71
+      internalID: -1938564990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AirSlash2_4
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 99
+        width: 149
+        height: 244
+      alignment: 9
+      pivot: {x: 0.39932886, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b2b40c3eeec0624a979cad004cf9a47
+      internalID: 1621496657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 75dadd1f6860ae44292336e203f327d7
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      AirSlash1_0: -331982184
+      AirSlash1_1: 525220053
+      AirSlash1_2: 1916586830
+      AirSlash1_3: 649368229
+      AirSlash2_0: -1837884387
+      AirSlash2_1: 1473963648
+      AirSlash2_2: -835337617
+      AirSlash2_3: -1938564990
+      AirSlash2_4: 1621496657
+      BaseCharacters_AirAttacks_background_removed_0: 8879489228102985431
+      BaseCharacters_AirAttacks_background_removed_1: 798652067520227774
+      BaseCharacters_AirAttacks_background_removed_2: 4009771965054202773
+      BaseCharacters_AirAttacks_background_removed_3: 1158833956223458021
+      BaseCharacters_AirAttacks_background_removed_4: -3728734155089833447
+      BaseCharacters_AirAttacks_background_removed_5: -5006112070793174868
+      BaseCharacters_AirAttacks_background_removed_6: -538534891883424865
+      BaseCharacters_AirAttacks_background_removed_7: 1672297851716420395
+      BaseCharacters_AirAttacks_background_removed_8: 2236704458745385551
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

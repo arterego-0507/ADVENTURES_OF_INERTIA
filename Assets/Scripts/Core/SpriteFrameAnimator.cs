@@ -15,12 +15,15 @@ namespace AdventuresOfInertia.Core
         private float _timer;
         private int _frameIndex;
         private bool _loop = true;
+        private float _pauseTimer;
 
         private void Awake()
         {
             if (targetRenderer == null)
                 targetRenderer = GetComponentInChildren<SpriteRenderer>();
         }
+
+        public void PauseFor(float seconds) => _pauseTimer = Mathf.Max(_pauseTimer, seconds);
 
         public void PlaySingleFrame(Sprite sprite)
         {
@@ -50,6 +53,12 @@ namespace AdventuresOfInertia.Core
 
         private void Update()
         {
+            if (_pauseTimer > 0f)
+            {
+                _pauseTimer -= Time.deltaTime;
+                return;
+            }
+
             if (_activeFrames == null || _activeFrames.Length <= 1 || _fps <= 0f)
                 return;
 

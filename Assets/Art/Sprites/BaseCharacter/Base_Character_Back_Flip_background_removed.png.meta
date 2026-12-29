@@ -1,0 +1,359 @@
+fileFormatVersion: 2
+guid: 857fe546fa6aa8940bccf66f438a406d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -624698683886460890
+    second: Base_Character_Back_Flip_background_removed_0
+  - first:
+      213: -3461267421197976259
+    second: Base_Character_Back_Flip_background_removed_1
+  - first:
+      213: -5983904108440335978
+    second: Base_Character_Back_Flip_background_removed_2
+  - first:
+      213: -5282290357709427139
+    second: Base_Character_Back_Flip_background_removed_3
+  - first:
+      213: -2998902601468614375
+    second: Base_Character_Back_Flip_background_removed_4
+  - first:
+      213: 7794858764974286644
+    second: Base_Character_Back_Flip_background_removed_5
+  - first:
+      213: 1593969204605226205
+    second: Base_Character_Back_Flip_background_removed_6
+  - first:
+      213: -5024904119441129325
+    second: Base_Character_Back_Flip_background_removed_7
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Backflip_0
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 184
+        width: 153
+        height: 264
+      alignment: 9
+      pivot: {x: 0.72089016, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b632e2eebd035144a823c7af560452a
+      internalID: -1436557042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Backflip_1
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 184
+        width: 133
+        height: 264
+      alignment: 9
+      pivot: {x: 0.45873484, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2c9654b5056ad04cb48d25b14d7219e
+      internalID: -634460988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Backflip_2
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 184
+        width: 150
+        height: 264
+      alignment: 9
+      pivot: {x: 0.41450474, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65f63f4dddcb3374ba1e1d7806883275
+      internalID: 464365436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Backflip_3
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 184
+        width: 155
+        height: 264
+      alignment: 9
+      pivot: {x: 0.3331687, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2f774b3f6b27e34faae5e8bce0ab783
+      internalID: 1322759138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Backflip_4
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 184
+        width: 155
+        height: 264
+      alignment: 9
+      pivot: {x: 0.60053265, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d9c2a05d37e39e489431a8ee3c098ab
+      internalID: -303235037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Backflip_5
+      rect:
+        serializedVersion: 2
+        x: 941
+        y: 184
+        width: 152
+        height: 264
+      alignment: 9
+      pivot: {x: 0.68181324, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91db541c1a7df824b9ea287188b24f26
+      internalID: 1262873931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Backflip_6
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 184
+        width: 148
+        height: 264
+      alignment: 9
+      pivot: {x: 0.71256393, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 884ffe5483a951c46bde163182d56182
+      internalID: -87364410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Backflip_7
+      rect:
+        serializedVersion: 2
+        x: 1319
+        y: 184
+        width: 142
+        height: 264
+      alignment: 9
+      pivot: {x: 0.40396643, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5438c019fbcb2a4da57d70bc3f5f236
+      internalID: 1462626234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 470dae60331c6e74da30bab89dd3a7c0
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Backflip_0: -1436557042
+      Backflip_1: -634460988
+      Backflip_2: 464365436
+      Backflip_3: 1322759138
+      Backflip_4: -303235037
+      Backflip_5: 1262873931
+      Backflip_6: -87364410
+      Backflip_7: 1462626234
+      Base_Character_Back_Flip_background_removed_0: -624698683886460890
+      Base_Character_Back_Flip_background_removed_1: -3461267421197976259
+      Base_Character_Back_Flip_background_removed_2: -5983904108440335978
+      Base_Character_Back_Flip_background_removed_3: -5282290357709427139
+      Base_Character_Back_Flip_background_removed_4: -2998902601468614375
+      Base_Character_Back_Flip_background_removed_5: 7794858764974286644
+      Base_Character_Back_Flip_background_removed_6: 1593969204605226205
+      Base_Character_Back_Flip_background_removed_7: -5024904119441129325
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -8,6 +8,7 @@ namespace AdventuresOfInertia.Player
     public struct ComboStepConfig
     {
         public float duration;
+        public float endFrameHoldDuration;
         [Range(0f, 1f)] public float activeStartNormalized;
         [Range(0f, 1f)] public float activeEndNormalized;
         public float forwardStepImpulse;
@@ -40,14 +41,24 @@ namespace AdventuresOfInertia.Player
 
         public override void FixedTick(float fixedDeltaTime)
         {
+            if (Player.TryConsumeBufferedDash())
+            {
+                Sm.ChangeState(Player.DashDodgeState);
+                return;
+            }
+
             ComboStepConfig cfg = Player.GetComboConfig(_comboIndex);
             _elapsed += fixedDeltaTime;
 
-            // Preserve full run/walk horizontal control while attacking
-            Player.ApplyHorizontalMovement(Player.MoveInputX, fixedDeltaTime);
+            float swingDur = Mathf.Max(0.05f, cfg.duration);
+            float norm = _elapsed / swingDur;
+            bool inHoldPhase = norm >= 1f;
+            bool shouldBeActive = !inHoldPhase && norm >= cfg.activeStartNormalized && norm <= cfg.activeEndNormalized;
 
-            float norm = _elapsed / Mathf.Max(0.05f, cfg.duration);
-            bool shouldBeActive = norm >= cfg.activeStartNormalized && norm <= cfg.activeEndNormalized;
+            if (inHoldPhase)
+                Player.DampHorizontalVelocity(40f, fixedDeltaTime);
+            else
+                Player.ApplyHorizontalMovement(Player.MoveInputX, fixedDeltaTime);
 
             if (shouldBeActive && !_hitboxOpened)
             {
@@ -68,17 +79,19 @@ namespace AdventuresOfInertia.Player
             if (Player.TryConsumeBufferedAttack())
                 _chainQueued = true;
 
-            if (norm < 1f)
-                return;
-
-            Player.Hitbox?.EndSwing();
-
-            if (_chainQueued && _comboIndex + 1 < Player.ComboStepCount)
+            if (inHoldPhase && _chainQueued && _comboIndex + 1 < Player.ComboStepCount)
             {
+                Player.Hitbox?.EndSwing();
                 _comboIndex++;
                 StartStep(_comboIndex);
                 return;
             }
+
+            float totalDur = swingDur + Mathf.Max(0f, cfg.endFrameHoldDuration);
+            if (_elapsed < totalDur)
+                return;
+
+            Player.Hitbox?.EndSwing();
 
             _comboIndex = 0;
             if (!Player.IsGrounded && !Player.HasCoyoteTime)

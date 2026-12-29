@@ -25,8 +25,10 @@ namespace AdventuresOfInertia.Arena
         [Header("Mid-Air Jump Launch (Kinematic)")]
         [SerializeField] private float defaultLaunchHeight = 1.6f;
         [SerializeField] private float launchDuration = 0.40f;
+        [SerializeField] private float tileEdgeRadius = 0.04f;
 
         private Collider2D _tileCollider;
+        private Rigidbody2D _rb;
         private float _springOffset;
         private float _springVelocity;
         private bool _isSteppedOn;
@@ -44,8 +46,24 @@ namespace AdventuresOfInertia.Arena
         private void Awake()
         {
             _tileCollider = GetComponent<Collider2D>();
-            if (_tileCollider != null && _tileCollider.sharedMaterial == null)
-                _tileCollider.sharedMaterial = new PhysicsMaterial2D("TileZeroFriction") { friction = 0f, bounciness = 0f };
+            if (_tileCollider != null)
+            {
+                if (_tileCollider.sharedMaterial == null)
+                    _tileCollider.sharedMaterial = new PhysicsMaterial2D("TileZeroFriction") { friction = 0f, bounciness = 0f };
+                if (_tileCollider is BoxCollider2D box && box.edgeRadius < 0.001f && tileEdgeRadius > 0f && box.size.x > tileEdgeRadius * 2.5f && box.size.y > tileEdgeRadius * 2.5f)
+                {
+                    box.size -= new Vector2(tileEdgeRadius * 2f, tileEdgeRadius * 2f);
+                    box.edgeRadius = tileEdgeRadius;
+                }
+            }
+
+            _rb = GetComponent<Rigidbody2D>();
+            if (_rb == null)
+                _rb = gameObject.AddComponent<Rigidbody2D>();
+            _rb.bodyType = RigidbodyType2D.Kinematic;
+            _rb.interpolation = RigidbodyInterpolation2D.Interpolate;
+            _rb.useFullKinematicContacts = true;
+
             if (baseLocalPos == Vector2.zero)
                 baseLocalPos = transform.localPosition;
         }
@@ -160,10 +178,22 @@ namespace AdventuresOfInertia.Arena
                 _tileCollider.enabled = _launchOffset <= 0.05f;
         }
 
-        private void ApplyPosition()
+        private void ApplyPosition(bool immediate = false)
         {
             Vector2 offset = reactionAxis * (_springOffset + _launchOffset) + new Vector2(0f, WaveOffsetY);
-            transform.localPosition = new Vector3(baseLocalPos.x + offset.x, baseLocalPos.y + offset.y, transform.localPosition.z);
+            Vector2 targetLocal = new Vector2(baseLocalPos.x + offset.x, baseLocalPos.y + offset.y);
+
+            if (!immediate && _rb != null && Application.isPlaying)
+            {
+                Vector2 worldPos = transform.parent != null ? (Vector2)transform.parent.TransformPoint(targetLocal) : targetLocal;
+                _rb.MovePosition(worldPos);
+            }
+            else
+            {
+                transform.localPosition = new Vector3(targetLocal.x, targetLocal.y, transform.localPosition.z);
+                if (_rb != null)
+                    _rb.position = transform.position;
+            }
         }
 
         private void ResetState()
@@ -174,7 +204,7 @@ namespace AdventuresOfInertia.Arena
             _springVelocity = 0f;
             _isSteppedOn = false;
             _isLaunching = false;
-            ApplyPosition();
+            ApplyPosition(true);
         }
     }
 }

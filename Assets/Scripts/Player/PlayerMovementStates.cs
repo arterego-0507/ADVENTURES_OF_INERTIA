@@ -12,7 +12,9 @@ namespace AdventuresOfInertia.Player
         Fall,
         Land,
         WallBounce,
-        Attack
+        Attack,
+        DashDodge,
+        AirAttack
     }
 
     public abstract class PlayerStateBase : IState
@@ -44,6 +46,7 @@ namespace AdventuresOfInertia.Player
         {
             Player.ApplyHorizontalMovement(0f, fixedDeltaTime);
 
+            if (Player.TryConsumeBufferedDash()) { Sm.ChangeState(Player.DashDodgeState); return; }
             if (Player.TryConsumeBufferedAttack()) { Player.AttackState.ResetCombo(); Sm.ChangeState(Player.AttackState); return; }
             if (Player.TryConsumeBufferedJump()) { Sm.ChangeState(Player.JumpState); return; }
             if (!Player.IsGrounded && !Player.HasCoyoteTime) { Sm.ChangeState(Player.FallState); return; }
@@ -61,10 +64,11 @@ namespace AdventuresOfInertia.Player
 
         public override void FixedTick(float fixedDeltaTime)
         {
-            Player.ApplyHorizontalMovement(Player.MoveInputX, fixedDeltaTime, TargetSpeed);
-
+            if (Player.TryConsumeBufferedDash()) { Sm.ChangeState(Player.DashDodgeState); return; }
             if (Player.TryConsumeBufferedAttack()) { Player.AttackState.ResetCombo(); Sm.ChangeState(Player.AttackState); return; }
             if (Player.TryConsumeBufferedJump()) { Sm.ChangeState(Player.JumpState); return; }
+
+            Player.ApplyHorizontalMovement(Player.MoveInputX, fixedDeltaTime, TargetSpeed);
             if (!Player.IsGrounded && !Player.HasCoyoteTime) { Sm.ChangeState(Player.FallState); return; }
 
             if (Mathf.Abs(Player.MoveInputX) <= 0.01f)
@@ -108,10 +112,13 @@ namespace AdventuresOfInertia.Player
 
         public override void FixedTick(float fixedDeltaTime)
         {
-            Player.ApplyHorizontalMovement(Player.MoveInputX, fixedDeltaTime);
-            Player.SyncGravityScale(false);
+            if (Player.TryConsumeBufferedDash()) { Sm.ChangeState(Player.DashDodgeState); return; }
+            if (Player.TryConsumeBufferedAttack()) { Player.AirAttackState.ResetCombo(); Sm.ChangeState(Player.AirAttackState); return; }
 
-            if (Player.VerticalVelocity <= 0f)
+            Player.ApplyHorizontalMovement(Player.MoveInputX, fixedDeltaTime);
+            Player.SyncGravityScale(false, fixedDeltaTime);
+
+            if (Player.VerticalVelocity <= 0f && !Player.IsInApexZone)
                 Sm.ChangeState(Player.FallState);
         }
     }
@@ -125,8 +132,11 @@ namespace AdventuresOfInertia.Player
 
         public override void FixedTick(float fixedDeltaTime)
         {
+            if (Player.TryConsumeBufferedDash()) { Sm.ChangeState(Player.DashDodgeState); return; }
+            if (Player.TryConsumeBufferedAttack()) { Player.AirAttackState.ResetCombo(); Sm.ChangeState(Player.AirAttackState); return; }
+
             Player.ApplyHorizontalMovement(Player.MoveInputX, fixedDeltaTime);
-            Player.SyncGravityScale(true);
+            Player.SyncGravityScale(true, fixedDeltaTime);
 
             if (Player.TryConsumeBufferedJump()) { Sm.ChangeState(Player.JumpState); return; }
 
@@ -147,6 +157,7 @@ namespace AdventuresOfInertia.Player
             _landTimer = Player.LandRecoveryDuration;
             Player.SyncGravityScale(false);
             Player.PlayLandAnim();
+            Player.TriggerSquashStretch(new Vector2(1.14f, 0.86f));
         }
 
         public override void FixedTick(float fixedDeltaTime)
@@ -154,6 +165,7 @@ namespace AdventuresOfInertia.Player
             Player.ApplyHorizontalMovement(Player.MoveInputX, fixedDeltaTime);
             _landTimer -= fixedDeltaTime;
 
+            if (Player.TryConsumeBufferedDash()) { Sm.ChangeState(Player.DashDodgeState); return; }
             if (Player.TryConsumeBufferedAttack()) { Player.AttackState.ResetCombo(); Sm.ChangeState(Player.AttackState); return; }
             if (Player.TryConsumeBufferedJump()) { Sm.ChangeState(Player.JumpState); return; }
             if (!Player.IsGrounded && !Player.HasCoyoteTime) { Sm.ChangeState(Player.FallState); return; }

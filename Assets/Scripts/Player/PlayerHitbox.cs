@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using AdventuresOfInertia.Core;
 using UnityEngine;
@@ -10,6 +11,7 @@ namespace AdventuresOfInertia.Player
     [RequireComponent(typeof(BoxCollider2D))]
     public class PlayerHitbox : MonoBehaviour
     {
+        public event Action<HitInfo> OnHitLanded;
         [SerializeField] private Vector2 localOffset = new Vector2(0.75f, 0.65f);
         [SerializeField] private Vector2 hitboxSize = new Vector2(1.1f, 0.9f);
 
@@ -68,6 +70,7 @@ namespace AdventuresOfInertia.Player
             var hit = _currentHit;
             hit.HitPoint = other.ClosestPoint(transform.position);
             receiver.OnHitReceived(hit);
+            OnHitLanded?.Invoke(hit);
         }
     }
 }

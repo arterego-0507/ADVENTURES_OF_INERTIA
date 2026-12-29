@@ -15,6 +15,7 @@ namespace AdventuresOfInertia.Editor
         private const string IdleRunPath = "Assets/Art/Sprites/BaseCharacter/BaseCharacter_Idle_Run_Sheet-background-removed.png";
         private const string MovementExtraPath = "Assets/Art/Sprites/BaseCharacter/BaseCharacter_jump_dash_Dodge_wall_bounce_background_removed.png";
         private const string GroundComboPath = "Assets/Art/Sprites/BaseCharacter/Base_Character_Attack_combo_background_removed.png";
+        private const string AirComboPath = "Assets/Art/Sprites/BaseCharacter/BaseCharacters_AirAttacks_background_removed.png";
 
         private const byte AlphaThreshold = 15;
         private const byte BottomAlphaThreshold = 100;
@@ -28,6 +29,7 @@ namespace AdventuresOfInertia.Editor
             SliceSheet();
             SliceMovementExtraSheet();
             SliceGroundComboSheet();
+            SliceAirComboSheet();
         }
 
         [MenuItem("Inertia/Art/Slice Base Character Sheet")]
@@ -55,6 +57,13 @@ namespace AdventuresOfInertia.Editor
         {
             var rowNames = new[] { "Combo1_Slash", "Combo2_Slash", "Combo3_Smash" };
             SliceTexture(GroundComboPath, 3, (r, c) => $"{rowNames[r]}_{c}");
+        }
+
+        [MenuItem("Inertia/Art/Slice Air Combo Sheet")]
+        public static void SliceAirComboSheet()
+        {
+            var rowNames = new[] { "AirSlash1", "AirSlash2" };
+            SliceTexture(AirComboPath, 2, (r, c) => $"{rowNames[r]}_{c}");
         }
 
         private static void SliceTexture(string sheetPath, int expectedRows, Func<int, int, string> nameResolver)
