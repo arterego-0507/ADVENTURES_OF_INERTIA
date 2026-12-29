@@ -21,6 +21,13 @@ namespace AdventuresOfInertia.Tests.PlayMode
             _arenaGo = new GameObject("Arena");
             _arena = _arenaGo.AddComponent<ArenaController>();
 
+            var baseSafetyGo = new GameObject("BaseTiles");
+            baseSafetyGo.transform.SetParent(_arenaGo.transform, false);
+            var baseCol = baseSafetyGo.AddComponent<BoxCollider2D>();
+            baseCol.offset = new Vector2(0f, -2.6f);
+            baseCol.size = new Vector2(20f, 0.8f);
+            baseCol.sharedMaterial = new PhysicsMaterial2D("BaseZeroFriction") { friction = 0f, bounciness = 0f };
+
             var tiles = new List<ArenaTile>();
             for (int i = -4; i <= 4; i++)
             {
@@ -204,6 +211,34 @@ namespace AdventuresOfInertia.Tests.PlayMode
             float forwardY = _arena.Tiles[5].CurrentOffsetY;
             Assert.Greater(behindY, 0.4f, "Expected behind straddled tile to lift.");
             Assert.Greater(forwardY, behindY, "Expected forward straddled tile to lift higher than behind tile.");
+        }
+
+        [UnityTest]
+        public IEnumerator RepeatedShortTapRunAndJump_DoesNotFallThroughFloor()
+        {
+            _playerGo.transform.position = new Vector3(-4f, -1.9f, 0f);
+            for (int s = 0; s < 5; s++)
+                yield return new WaitForFixedUpdate();
+
+            _player.SetManualInput(1f, true);
+            float minY = float.MaxValue;
+
+            for (int cycle = 0; cycle < 3; cycle++)
+            {
+                _player.RequestJump();
+                yield return new WaitForFixedUpdate();
+                yield return new WaitForFixedUpdate();
+                _player.ReleaseJump();
+
+                for (int i = 0; i < 20; i++)
+                {
+                    yield return new WaitForFixedUpdate();
+                    if (_playerGo.transform.position.y < minY)
+                        minY = _playerGo.transform.position.y;
+                }
+            }
+
+            Assert.GreaterOrEqual(minY, -2.3f, $"Player fell through floor! minY={minY}");
         }
     }
 }
