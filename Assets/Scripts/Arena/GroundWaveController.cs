@@ -35,6 +35,8 @@ namespace AdventuresOfInertia.Arena
         private int _originIndex;
         private int _direction;
         private float _elapsed;
+        private float _wallTriggerTime;
+        private bool _wallTriggeredThisWave;
         private bool _hitPlayerThisWave;
         private int _hitTileIndex;
         private float _baseTileTopY;
@@ -67,7 +69,12 @@ namespace AdventuresOfInertia.Arena
             _elapsed = 0f;
             _hitPlayerThisWave = false;
             _hitTileIndex = -1;
+            _wallTriggeredThisWave = false;
             _isWaveActive = true;
+
+            int edgeIndex = _direction < 0 ? 0 : (arenaController.Tiles.Count - 1);
+            int stepsToEdge = Mathf.Abs(edgeIndex - _originIndex);
+            _wallTriggerTime = (stepsToEdge / Mathf.Max(1f, waveSpeedTilesPerSec)) + wavePulseDuration * 0.45f;
 
             var originTile = arenaController.Tiles[_originIndex];
             var col = originTile.GetComponent<Collider2D>();
@@ -77,22 +84,14 @@ namespace AdventuresOfInertia.Arena
             int behindIdx = _originIndex - _direction;
             if (behindIdx >= 0 && behindIdx < arenaController.Tiles.Count)
                 arenaController.Tiles[behindIdx].TriggerVibration(behindVibrationImpulse);
-
-            TriggerSideWallBounce();
         }
 
-        private void TriggerSideWallBounce()
+        private void TriggerWaveSideWallBounce()
         {
-            if (leftWallTile != null)
-            {
-                leftWallTile.TriggerJumpRecoil(wallBounceOutwardDistance, 0.08f);
-                PushCornerPlayerInward(leftWallTile, 1);
-            }
-            if (rightWallTile != null)
-            {
-                rightWallTile.TriggerJumpRecoil(wallBounceOutwardDistance, 0.08f);
-                PushCornerPlayerInward(rightWallTile, -1);
-            }
+            ArenaTile targetWall = _direction < 0 ? leftWallTile : rightWallTile;
+            if (targetWall == null) return;
+            targetWall.TriggerJumpRecoil(wallBounceOutwardDistance, 0f);
+            PushCornerPlayerInward(targetWall, -_direction);
         }
 
         private void PushCornerPlayerInward(ArenaTile wallTile, int inwardDir)
@@ -114,6 +113,12 @@ namespace AdventuresOfInertia.Arena
             IReadOnlyList<ArenaTile> tiles = arenaController.Tiles;
             int count = tiles.Count;
             bool anyActive = false;
+
+            if (!_wallTriggeredThisWave && _elapsed >= _wallTriggerTime)
+            {
+                _wallTriggeredThisWave = true;
+                TriggerWaveSideWallBounce();
+            }
 
             for (int i = 0; i < count; i++)
             {

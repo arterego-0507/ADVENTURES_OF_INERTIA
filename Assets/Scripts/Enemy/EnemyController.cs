@@ -112,6 +112,7 @@ namespace AdventuresOfInertia.Enemy
         private int _footStepParity = 1;
         private Color _baseTint;
         private HealthComponent _healthComponent;
+        private string _currentStateBanner = "STATUE";
         public Player.PlayerController CapturedPlayer { get; private set; }
 
         public EnemyIntroStatueState IntroStatueState { get; private set; }
@@ -268,6 +269,7 @@ namespace AdventuresOfInertia.Enemy
             if (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
                 TriggerRoar();
 
+            RefreshStateBanner();
             _stateMachine.Tick(Time.deltaTime);
         }
 
@@ -306,7 +308,18 @@ namespace AdventuresOfInertia.Enemy
         public void SetGrabHitbox(EnemyGrabHitbox hitbox) => grabHitbox = hitbox;
         public void SetReboundWall(EnemyReboundWall wall) => reboundWall = wall;
         public void SetStateBannerText(TextMesh tm) => stateBannerText = tm;
-        public void SetStateBanner(string label) { if (stateBannerText != null) stateBannerText.text = label; }
+        public void SetStateBanner(string label)
+        {
+            _currentStateBanner = label;
+            RefreshStateBanner();
+        }
+
+        private void RefreshStateBanner()
+        {
+            if (stateBannerText == null) return;
+            bool inRange = playerTarget != null && playerTarget.position.x >= minArenaX - 1.5f && playerTarget.position.x <= maxArenaX + 1.5f && DistanceToTarget <= grabRange;
+            stateBannerText.text = $"{_currentStateBanner}\n{(inRange ? "[IN RANGE]" : "[OUT OF RANGE]")}";
+        }
         public void SetCapturedPlayer(Player.PlayerController player) => CapturedPlayer = player;
         public void WakeFromStatue() => _stateMachine.ChangeState(IdleState);
         public void TriggerRoar() => _roarRequested = true;

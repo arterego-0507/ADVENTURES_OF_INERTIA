@@ -196,14 +196,22 @@ namespace AdventuresOfInertia.Tests.PlayMode
             yield return new WaitForFixedUpdate();
 
             _wave.TriggerWave(1.5f, -1);
+
+            // At start, left wall must NOT have bounced yet (chain effect at end of wave)
+            yield return new WaitForFixedUpdate();
+            Assert.Less(_leftWallTile.CurrentOffset, 0.05f, "Wall bounce should happen after wave reaches the edge, not at start.");
+
             float peakLeftWallOffset = 0f;
-            for (int i = 0; i < 16; i++)
+            float peakRightWallOffset = 0f;
+            for (int i = 0; i < 65; i++)
             {
                 yield return new WaitForFixedUpdate();
                 peakLeftWallOffset = Mathf.Max(peakLeftWallOffset, _leftWallTile.CurrentOffset);
+                peakRightWallOffset = Mathf.Max(peakRightWallOffset, _rightWallTile.CurrentOffset);
             }
 
-            Assert.Greater(peakLeftWallOffset, 0.3f, "Side wall should bounce horizontally inward on GroundWave.");
+            Assert.Greater(peakLeftWallOffset, 0.3f, "Wave-side wall should bounce inward at end of wave.");
+            Assert.AreEqual(0f, peakRightWallOffset, 0.05f, "Opposite wall should not bounce.");
             Assert.Greater(_playerGo.transform.position.x, -6.8f, "Corner player should be pushed inward into Colossus attack range.");
         }
 
