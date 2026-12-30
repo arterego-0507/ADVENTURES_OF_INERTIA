@@ -135,13 +135,15 @@ namespace AdventuresOfInertia.Tests.PlayMode
             _player.SetManualInput(-1f, true);
             var rb = _playerGo.GetComponent<Rigidbody2D>();
             float peakInwardVx = float.MinValue;
+            float minWallOffset = float.MaxValue;
             for (int i = 0; i < 30; i++)
             {
                 yield return new WaitForFixedUpdate();
                 if (rb.linearVelocity.x > peakInwardVx) peakInwardVx = rb.linearVelocity.x;
+                if (wallTile.CurrentOffset < minWallOffset) minWallOffset = wallTile.CurrentOffset;
             }
 
-            Assert.Less(wallTile.CurrentOffset, -0.005f, "Expected LeftWallBounce tile to recoil into wall on impact.");
+            Assert.Less(minWallOffset, -0.005f, "Expected LeftWallBounce tile to recoil into wall on impact.");
             Assert.Greater(peakInwardVx, 0.5f, "Expected player to bounce back inward from wall.");
             Object.Destroy(wallGo);
         }

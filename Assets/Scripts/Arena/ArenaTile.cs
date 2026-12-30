@@ -103,6 +103,16 @@ namespace AdventuresOfInertia.Arena
             _springVelocity -= Mathf.Abs(impulse);
         }
 
+        /// <summary>
+        /// Applies a subtle downward vibration recoil under heavy enemy footsteps without launching the tile.
+        /// </summary>
+        public void TriggerVibration(float impulse)
+        {
+            if (!IsFloorTile || _isLaunching)
+                return;
+            _springVelocity -= Mathf.Abs(impulse);
+        }
+
         public void SetWaveOffset(float offsetY) => WaveOffsetY = offsetY;
 
         private void FixedUpdate()

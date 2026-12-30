@@ -411,6 +411,19 @@ namespace AdventuresOfInertia.Player
         public void ApplyHorizontalLock(float duration) =>
             _horizontalLockTimer = Mathf.Max(_horizontalLockTimer, duration);
 
+        public void ApplyEnemyKnockback(Vector2 impulseVelocity, float lockDuration)
+        {
+            ApplyHorizontalLock(lockDuration);
+            if (_stateMachine.CurrentState == DashDodgeState)
+                _stateMachine.ChangeState(IsGrounded ? (IState)IdleState : FallState);
+
+            if (Rb != null)
+            {
+                Rb.linearVelocity = Vector2.zero;
+                Rb.AddForce(impulseVelocity * Rb.mass, ForceMode2D.Impulse);
+            }
+        }
+
         public void OnWallBounce(int awayFacingDir, float lockDuration)
         {
             ApplyHorizontalLock(lockDuration);

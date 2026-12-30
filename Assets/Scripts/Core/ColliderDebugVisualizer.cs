@@ -15,6 +15,7 @@ namespace AdventuresOfInertia.Core
         [SerializeField] private Color hitboxActiveColor = new Color(1f, 0.15f, 0.15f, 1f);
         [SerializeField] private Color wallBounceColor = new Color(1f, 0.85f, 0.2f, 0.9f);
         [SerializeField] private Color enemyColor = new Color(1f, 0.35f, 0.85f, 0.95f);
+        [SerializeField] private Color legGapColor = new Color(1f, 0.65f, 0.1f, 0.95f);
 
         private Material _lineMaterial;
 
@@ -80,6 +81,8 @@ namespace AdventuresOfInertia.Core
                 return playerColor;
             if (n.Contains("WallBounce"))
                 return wallBounceColor;
+            if (n.Contains("LegGap"))
+                return legGapColor;
             if (n.Contains("Colossus") || n.Contains("Enemy"))
                 return enemyColor;
             return floorColor;

@@ -64,6 +64,20 @@ namespace AdventuresOfInertia.Arena
                 topTiles[i].SetSteppedOn(false);
         }
 
+        public void NotifyEnemyStepVibrationAt(float worldX, float footHalfWidth, float impulse)
+        {
+            if (topTiles.Count == 0) return;
+
+            float footMin = worldX - footHalfWidth;
+            float footMax = worldX + footHalfWidth;
+            for (int i = 0; i < topTiles.Count; i++)
+            {
+                float tileX = topTiles[i].transform.position.x;
+                if ((tileX + tileHalfWidth) >= footMin && (tileX - tileHalfWidth) <= footMax)
+                    topTiles[i].TriggerVibration(impulse);
+            }
+        }
+
         public ArenaTile NotifyJumpAt(float worldX, float footHalfWidth, int facingDir, float launchHeight = -1f)
         {
             if (topTiles.Count == 0) return null;

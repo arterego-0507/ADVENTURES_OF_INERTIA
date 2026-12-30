@@ -1,0 +1,575 @@
+fileFormatVersion: 2
+guid: 18debac4e86e6f541b9a9bce29cb7fed
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1444320141374847502
+    second: Colosis_Dummy_Locomotion_Backgeound_removed_0
+  - first:
+      213: -1541282234132206904
+    second: Colosis_Dummy_Locomotion_Backgeound_removed_1
+  - first:
+      213: 4988705061038739769
+    second: Colosis_Dummy_Locomotion_Backgeound_removed_2
+  - first:
+      213: 1701751408153591556
+    second: Colosis_Dummy_Locomotion_Backgeound_removed_3
+  - first:
+      213: -4490486428707380854
+    second: Colosis_Dummy_Locomotion_Backgeound_removed_4
+  - first:
+      213: -5430688466579928126
+    second: Colosis_Dummy_Locomotion_Backgeound_removed_5
+  - first:
+      213: -4575293142874685288
+    second: Colosis_Dummy_Locomotion_Backgeound_removed_6
+  - first:
+      213: -390906634930661057
+    second: Colosis_Dummy_Locomotion_Backgeound_removed_7
+  - first:
+      213: -6637792880842038759
+    second: Colosis_Dummy_Locomotion_Backgeound_removed_8
+  - first:
+      213: -4478462806876207953
+    second: Colosis_Dummy_Locomotion_Backgeound_removed_9
+  - first:
+      213: 8603184263698078102
+    second: Colosis_Dummy_Locomotion_Backgeound_removed_10
+  - first:
+      213: -4251186470429944418
+    second: Colosis_Dummy_Locomotion_Backgeound_removed_11
+  - first:
+      213: -4465702639359459170
+    second: Colosis_Dummy_Locomotion_Backgeound_removed_12
+  - first:
+      213: 2278210070851846454
+    second: Colosis_Dummy_Locomotion_Backgeound_removed_13
+  - first:
+      213: 8398633841704559689
+    second: Colosis_Dummy_Locomotion_Backgeound_removed_14
+  - first:
+      213: -9174332253202119910
+    second: Colosis_Dummy_Locomotion_Backgeound_removed_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 150
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Colossus_Walk_0
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 495
+        width: 177
+        height: 226
+      alignment: 9
+      pivot: {x: 0.44030228, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b49431dcff340049a90e933b1d925b7
+      internalID: 2009983451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colossus_Walk_1
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 495
+        width: 188
+        height: 226
+      alignment: 9
+      pivot: {x: 0.5179277, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1bda14ef631c084784b6de2c8abd0e2
+      internalID: -595472311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colossus_Walk_2
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 495
+        width: 166
+        height: 226
+      alignment: 9
+      pivot: {x: 0.51847434, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fed28993ea9239243a1033b60af213ca
+      internalID: 500262562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colossus_Walk_3
+      rect:
+        serializedVersion: 2
+        x: 702
+        y: 495
+        width: 183
+        height: 226
+      alignment: 9
+      pivot: {x: 0.45619592, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f4c0cf84faf93d47a5a17e2406870af
+      internalID: -1819528918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colossus_Walk_4
+      rect:
+        serializedVersion: 2
+        x: 910
+        y: 495
+        width: 180
+        height: 226
+      alignment: 9
+      pivot: {x: 0.47087872, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a96d363f756e8714f8cbdb66e975ea5a
+      internalID: -187806488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colossus_Walk_5
+      rect:
+        serializedVersion: 2
+        x: 1119
+        y: 495
+        width: 176
+        height: 226
+      alignment: 9
+      pivot: {x: 0.43816972, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 408608f16214d7b4da231056bdc862a1
+      internalID: -106469696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colossus_Kick_0
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 259
+        width: 175
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5137574, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3691a5caee0277b4da4e2f2a20536b62
+      internalID: -1155497190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colossus_Kick_1
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 259
+        width: 207
+        height: 219
+      alignment: 9
+      pivot: {x: 0.45582792, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7e65562a83a9064caeac63d261e7513
+      internalID: 2006583997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colossus_Kick_2
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 259
+        width: 220
+        height: 219
+      alignment: 9
+      pivot: {x: 0.503472, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fba8fd1d7b6489544858cffd52a25e2d
+      internalID: -917431979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colossus_Kick_3
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 259
+        width: 227
+        height: 219
+      alignment: 9
+      pivot: {x: 0.4852152, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14de5a090ef3dc14c8ba7568e5cc5a9d
+      internalID: 437982047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colossus_Kick_4
+      rect:
+        serializedVersion: 2
+        x: 1074
+        y: 259
+        width: 184
+        height: 219
+      alignment: 9
+      pivot: {x: 0.51847905, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e50506d75f6b37749a1ee8ed105ac512
+      internalID: -229662553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colossus_Roar_0
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 18
+        width: 189
+        height: 234
+      alignment: 9
+      pivot: {x: 0.47322527, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5d500698fb81de429e786f995f3400a
+      internalID: 1154779200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colossus_Roar_1
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 18
+        width: 225
+        height: 234
+      alignment: 9
+      pivot: {x: 0.41356266, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64208fb56fbcf9d4093059db49e72848
+      internalID: 85265532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colossus_Roar_2
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 18
+        width: 221
+        height: 234
+      alignment: 9
+      pivot: {x: 0.4031747, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5d520441a07b044185ad7fefdc5543d
+      internalID: -713778623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colossus_Roar_3
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 18
+        width: 220
+        height: 234
+      alignment: 9
+      pivot: {x: 0.41919944, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c042ceaf958371b4e99af43d98e778f0
+      internalID: -673904486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colossus_Roar_4
+      rect:
+        serializedVersion: 2
+        x: 1082
+        y: 18
+        width: 205
+        height: 234
+      alignment: 9
+      pivot: {x: 0.40836608, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f52d6c22902f8b4aa1e5648081af2aa
+      internalID: 548468360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 2bf4844501cb0524485776e7574770f0
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Colosis_Dummy_Locomotion_Backgeound_removed_0: -1444320141374847502
+      Colosis_Dummy_Locomotion_Backgeound_removed_1: -1541282234132206904
+      Colosis_Dummy_Locomotion_Backgeound_removed_10: 8603184263698078102
+      Colosis_Dummy_Locomotion_Backgeound_removed_11: -4251186470429944418
+      Colosis_Dummy_Locomotion_Backgeound_removed_12: -4465702639359459170
+      Colosis_Dummy_Locomotion_Backgeound_removed_13: 2278210070851846454
+      Colosis_Dummy_Locomotion_Backgeound_removed_14: 8398633841704559689
+      Colosis_Dummy_Locomotion_Backgeound_removed_15: -9174332253202119910
+      Colosis_Dummy_Locomotion_Backgeound_removed_2: 4988705061038739769
+      Colosis_Dummy_Locomotion_Backgeound_removed_3: 1701751408153591556
+      Colosis_Dummy_Locomotion_Backgeound_removed_4: -4490486428707380854
+      Colosis_Dummy_Locomotion_Backgeound_removed_5: -5430688466579928126
+      Colosis_Dummy_Locomotion_Backgeound_removed_6: -4575293142874685288
+      Colosis_Dummy_Locomotion_Backgeound_removed_7: -390906634930661057
+      Colosis_Dummy_Locomotion_Backgeound_removed_8: -6637792880842038759
+      Colosis_Dummy_Locomotion_Backgeound_removed_9: -4478462806876207953
+      Colossus_Kick_0: -1155497190
+      Colossus_Kick_1: 2006583997
+      Colossus_Kick_2: -917431979
+      Colossus_Kick_3: 437982047
+      Colossus_Kick_4: -229662553
+      Colossus_Roar_0: 1154779200
+      Colossus_Roar_1: 85265532
+      Colossus_Roar_2: -713778623
+      Colossus_Roar_3: -673904486
+      Colossus_Roar_4: 548468360
+      Colossus_Walk_0: 2009983451
+      Colossus_Walk_1: -595472311
+      Colossus_Walk_2: 500262562
+      Colossus_Walk_3: -1819528918
+      Colossus_Walk_4: -187806488
+      Colossus_Walk_5: -106469696
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
