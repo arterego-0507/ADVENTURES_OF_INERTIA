@@ -83,6 +83,10 @@ namespace AdventuresOfInertia.Core
                 return wallBounceColor;
             if (n.Contains("LegGap"))
                 return legGapColor;
+            if (n.Contains("Armoured"))
+                return new Color(0.55f, 0.7f, 0.9f, 0.85f);
+            if (n.Contains("Vulnerable"))
+                return new Color(0.2f, 1f, 0.75f, 0.95f);
             if (n.Contains("Colossus") || n.Contains("Enemy"))
                 return enemyColor;
             return floorColor;

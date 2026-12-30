@@ -76,8 +76,10 @@ namespace AdventuresOfInertia.Enemy
         private Vector2 _airColliderOffset;
         private float _kickCooldownTimer;
         private float _roarCycleTimer;
+        private float _hitFlashTimer;
         private bool _roarRequested;
         private int _footStepParity = 1;
+        private Color _baseTint;
 
         public EnemyIntroStatueState IntroStatueState { get; private set; }
         public EnemyIdleState IdleState { get; private set; }
@@ -112,6 +114,8 @@ namespace AdventuresOfInertia.Enemy
         protected override void Awake()
         {
             base.Awake();
+            var sr = GetComponentInChildren<SpriteRenderer>();
+            _baseTint = sr != null ? sr.color : Color.white;
             Rb.mass = Mathf.Max(1f, enemyMass);
             Rb.freezeRotation = true;
             Rb.interpolation = RigidbodyInterpolation2D.Interpolate;
@@ -188,6 +192,13 @@ namespace AdventuresOfInertia.Enemy
             if (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
                 TriggerRoar();
 
+            if (_hitFlashTimer > 0f)
+            {
+                _hitFlashTimer -= Time.deltaTime;
+                if (_hitFlashTimer <= 0f)
+                    SetTint(_baseTint);
+            }
+
             _stateMachine.Tick(Time.deltaTime);
         }
 
@@ -248,6 +259,15 @@ namespace AdventuresOfInertia.Enemy
             kickHitbox?.BeginKick(FacingDirection, new Vector2(FacingDirection * Mathf.Abs(kickKnockback.x), kickKnockback.y));
 
         public void EndKickHitbox() => kickHitbox?.EndKick();
+
+        public void TriggerHitZoneFeedback(HitZoneType zone, bool damaged)
+        {
+            _hitFlashTimer = 0.10f;
+            if (damaged)
+                SetTint(Color.white);
+            else if (zone == HitZoneType.Armoured)
+                SetTint(new Color(0.65f, 0.7f, 0.85f, 1f));
+        }
 
         public void FaceTargetImmediate()
         {
