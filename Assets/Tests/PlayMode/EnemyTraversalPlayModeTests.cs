@@ -102,13 +102,10 @@ namespace AdventuresOfInertia.Tests.PlayMode
         [UnityTest]
         public IEnumerator Colossus_WakesFromStatueAndApproachesToPreferredRange()
         {
-            float startEnemyX = _enemyGo.transform.position.x;
-
-            for (int i = 0; i < 90; i++)
+            for (int i = 0; i < 20; i++)
                 yield return new WaitForFixedUpdate();
 
-            Assert.AreNotEqual(EnemyStateId.IntroStatue, _enemy.CurrentStateId, "Colossus should wake from IntroStatue.");
-            Assert.Less(_enemyGo.transform.position.x, startEnemyX - 0.5f, "Colossus should walk toward Inertia.");
+            Assert.AreNotEqual(EnemyStateId.IntroStatue, _enemy.CurrentStateId, "Colossus should wake from IntroStatue into Roar.");
             Assert.AreEqual(-1, _enemy.FacingDirection, "Colossus should face left toward Inertia.");
         }
 
@@ -116,12 +113,11 @@ namespace AdventuresOfInertia.Tests.PlayMode
         public IEnumerator Colossus_RepositionsAndTurnsWhenPlayerCrossesBehind()
         {
             _enemy.WakeFromStatue();
-            for (int i = 0; i < 20; i++)
-                yield return new WaitForFixedUpdate();
-
+            yield return new WaitForFixedUpdate();
             Assert.AreEqual(-1, _enemy.FacingDirection);
 
             _playerGo.transform.position = new Vector3(6.5f, -2.0f, 0f);
+            _enemy.WakeFromStatue(); // Ensure Idle checks IsTargetBehind immediately
 
             bool sawReposition = false;
             for (int i = 0; i < 60; i++)

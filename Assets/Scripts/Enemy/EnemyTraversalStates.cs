@@ -12,7 +12,9 @@ namespace AdventuresOfInertia.Enemy
         Recovery,
         Kick,
         Roar,
-        WeaponSmash
+        WeaponSmash,
+        Grab,
+        ReboundTrap
     }
 
     public abstract class EnemyStateBase : IState
@@ -34,7 +36,7 @@ namespace AdventuresOfInertia.Enemy
     }
 
     /// <summary>
-    /// Starting statue/bowing pose looking toward the player's entry until Inertia enters detection range.
+    /// Starting statue/bowing pose; activates straight into Roar when Inertia enters detection range.
     /// </summary>
     public sealed class EnemyIntroStatueState : EnemyStateBase
     {
@@ -45,13 +47,14 @@ namespace AdventuresOfInertia.Enemy
         {
             Enemy.PlayIdleAnim();
             Enemy.FaceTargetImmediate();
+            Enemy.SetStateBanner("STATUE");
         }
 
         public override void FixedTick(float fixedDeltaTime)
         {
             Enemy.DampHorizontalVelocity(Enemy.GroundDeceleration, fixedDeltaTime);
             if (Enemy.HasTarget && Enemy.DistanceToTarget <= Enemy.DetectRange)
-                Sm.ChangeState(Enemy.IdleState);
+                Sm.ChangeState(Enemy.RoarState);
         }
     }
 
@@ -66,6 +69,7 @@ namespace AdventuresOfInertia.Enemy
         {
             _decisionTimer = Enemy.IdleDecisionDelay;
             Enemy.PlayIdleAnim();
+            Enemy.SetStateBanner("IDLE");
         }
 
         public override void FixedTick(float fixedDeltaTime)
@@ -87,18 +91,6 @@ namespace AdventuresOfInertia.Enemy
                 return;
             }
 
-            if (Enemy.ShouldTriggerWeaponSmash())
-            {
-                Sm.ChangeState(Enemy.WeaponSmashState);
-                return;
-            }
-
-            if (Enemy.ShouldTriggerWeaponSmash())
-            {
-                Sm.ChangeState(Enemy.WeaponSmashState);
-                return;
-            }
-
             _decisionTimer -= fixedDeltaTime;
             if (_decisionTimer > 0f)
                 return;
@@ -109,15 +101,8 @@ namespace AdventuresOfInertia.Enemy
                 return;
             }
 
-            float dist = Enemy.DistanceToTarget;
-            int desiredDir = dist > Enemy.PreferredMaxRange ? Enemy.DirectionToTarget : -Enemy.DirectionToTarget;
-            if ((dist > Enemy.PreferredMaxRange || dist < Enemy.PreferredMinRange) && Enemy.CanWalkInDirection(desiredDir))
-            {
-                Sm.ChangeState(Enemy.WalkState);
-                return;
-            }
-
-            _decisionTimer = Enemy.IdleDecisionDelay;
+            // Blind Colossus strikes the ground to sense the player instead of chasing freely
+            Sm.ChangeState(Enemy.WeaponSmashState);
         }
     }
 
@@ -132,6 +117,7 @@ namespace AdventuresOfInertia.Enemy
         {
             _stepTimer = Enemy.StepVibrationInterval * 0.5f;
             Enemy.PlayWalkAnim();
+            Enemy.SetStateBanner("WALK");
         }
 
         public override void FixedTick(float fixedDeltaTime)
@@ -151,18 +137,6 @@ namespace AdventuresOfInertia.Enemy
             if (Enemy.ShouldTriggerKick())
             {
                 Sm.ChangeState(Enemy.KickState);
-                return;
-            }
-
-            if (Enemy.ShouldTriggerWeaponSmash())
-            {
-                Sm.ChangeState(Enemy.WeaponSmashState);
-                return;
-            }
-
-            if (Enemy.ShouldTriggerWeaponSmash())
-            {
-                Sm.ChangeState(Enemy.WeaponSmashState);
                 return;
             }
 
@@ -200,9 +174,6 @@ namespace AdventuresOfInertia.Enemy
         }
     }
 
-    /// <summary>
-    /// Forward Kick blocking Inertia from crossing the legs when the Colossus is not roaring.
-    /// </summary>
     public sealed class EnemyKickState : EnemyStateBase
     {
         private float _elapsed;
@@ -216,6 +187,7 @@ namespace AdventuresOfInertia.Enemy
             _elapsed = 0f;
             _hitboxOpened = false;
             Enemy.PlayKickAnim();
+            Enemy.SetStateBanner("KICK!");
         }
 
         public override void FixedTick(float fixedDeltaTime)
@@ -249,8 +221,7 @@ namespace AdventuresOfInertia.Enemy
     }
 
     /// <summary>
-    /// Roar opens the leg-gap corridor for RoarAnimDuration + PostRoarOpenCooldown,
-    /// allowing Inertia to dash through and attack from behind before the Colossus turns.
+    /// Roar bounces tiles on both sides and opens the leg-gap corridor before returning to combat.
     /// </summary>
     public sealed class EnemyRoarState : EnemyStateBase
     {
@@ -264,7 +235,8 @@ namespace AdventuresOfInertia.Enemy
             _elapsed = 0f;
             Enemy.SetLegGapOpen(true);
             Enemy.PlayRoarAnim();
-            Enemy.TriggerFootstepVibration();
+            Enemy.TriggerRoarBothSidesBounce();
+            Enemy.SetStateBanner("ROAR!");
         }
 
         public override void FixedTick(float fixedDeltaTime)
@@ -281,15 +253,12 @@ namespace AdventuresOfInertia.Enemy
             if (Enemy.IsTargetBehind)
                 Sm.ChangeState(Enemy.RepositionState);
             else
-                Sm.ChangeState(Enemy.RecoveryState);
+                Sm.ChangeState(Enemy.WeaponSmashState);
         }
 
         public override void Exit() => Enemy.SetLegGapOpen(false);
     }
 
-    /// <summary>
-    /// Deliberate turn-around reaction when Inertia crosses through the leg gap behind the Colossus.
-    /// </summary>
     public sealed class EnemyRepositionState : EnemyStateBase
     {
         private float _timer;
@@ -303,6 +272,7 @@ namespace AdventuresOfInertia.Enemy
             _timer = 0f;
             _turned = false;
             Enemy.PlayIdleAnim();
+            Enemy.SetStateBanner("TURNING");
         }
 
         public override void FixedTick(float fixedDeltaTime)
@@ -333,6 +303,7 @@ namespace AdventuresOfInertia.Enemy
         {
             _timer = Enemy.RecoveryDuration;
             Enemy.PlayIdleAnim();
+            Enemy.SetStateBanner("RECOVERY");
         }
 
         public override void FixedTick(float fixedDeltaTime)
@@ -346,7 +317,7 @@ namespace AdventuresOfInertia.Enemy
     }
 
     /// <summary>
-    /// Attack 01 (Wooden Weapon Smash) -> triggers Attack 02 (Travelling Ground Wave) at impact.
+    /// Attack 01 (Wooden Weapon Smash) -> triggers GroundWave (lifts player) + side wall pulse -> Grab Anticipation.
     /// </summary>
     public sealed class EnemyWeaponSmashState : EnemyStateBase
     {
@@ -363,6 +334,7 @@ namespace AdventuresOfInertia.Enemy
             _hitboxOpened = false;
             _waveTriggered = false;
             Enemy.PlayWeaponSmashAnim();
+            Enemy.SetStateBanner("STRIKE ANTICIPATION");
         }
 
         public override void FixedTick(float fixedDeltaTime)
@@ -376,6 +348,7 @@ namespace AdventuresOfInertia.Enemy
             if (active && !_hitboxOpened)
             {
                 _hitboxOpened = true;
+                Enemy.SetStateBanner("GROUND STRIKE!");
                 Enemy.BeginWeaponHitbox();
                 if (!_waveTriggered)
                 {
@@ -392,10 +365,163 @@ namespace AdventuresOfInertia.Enemy
             {
                 Enemy.EndWeaponHitbox();
                 Enemy.StartWeaponSmashCooldown();
-                Sm.ChangeState(Enemy.RecoveryState);
+                Sm.ChangeState(Enemy.GrabState);
             }
         }
 
         public override void Exit() => Enemy.EndWeaponHitbox();
+    }
+
+    /// <summary>
+    /// Blind Colossus Catch & Dash Anticipation: waits for Inertia to become airborne in traversal bounds,
+    /// then dashes horizontally to catch mid-air -> ReboundTrap, or strikes ground again on timeout.
+    /// </summary>
+    public sealed class EnemyGrabState : EnemyStateBase
+    {
+        private float _elapsed;
+        private bool _dashing;
+        private bool _caught;
+
+        public EnemyGrabState(EnemyController enemy, StateMachine sm) : base(enemy, sm) { }
+        public override EnemyStateId StateId => EnemyStateId.Grab;
+
+        public override void Enter()
+        {
+            _elapsed = 0f;
+            _dashing = false;
+            _caught = false;
+            Enemy.PlayIdleAnim();
+            Enemy.SetTint(new Color(1f, 0.55f, 0.15f, 1f));
+            Enemy.SetStateBanner("CATCH ANTICIPATION");
+        }
+
+        public override void FixedTick(float fixedDeltaTime)
+        {
+            if (_caught)
+                return;
+
+            _elapsed += fixedDeltaTime;
+
+            if (!_dashing && Enemy.IsPlayerAirborneInTraversalBounds())
+            {
+                _dashing = true;
+                _elapsed = 0f;
+                Enemy.FaceTargetImmediate();
+                Enemy.SetStateBanner("DASH CATCH!");
+                Enemy.BeginGrabHitbox(OnCaught);
+            }
+
+            if (_dashing)
+            {
+                int dir = Enemy.DirectionToTarget;
+                if (Enemy.CanWalkInDirection(dir) && Enemy.DistanceToTarget > 0.4f)
+                    Enemy.ApplyDashCatchMovement(dir, fixedDeltaTime);
+                else
+                    Enemy.DampHorizontalVelocity(Enemy.GroundDeceleration, fixedDeltaTime);
+
+                if (_elapsed >= Enemy.GrabActiveDuration)
+                {
+                    Enemy.EndGrabHitbox();
+                    Enemy.StartGrabCooldown();
+                    Sm.ChangeState(Enemy.RoarState);
+                }
+                return;
+            }
+
+            Enemy.DampHorizontalVelocity(Enemy.GroundDeceleration, fixedDeltaTime);
+            if (_elapsed >= Enemy.GrabPrepDuration)
+            {
+                Enemy.StartGrabCooldown();
+                Sm.ChangeState(Enemy.WeaponSmashState);
+            }
+        }
+
+        public override void Exit()
+        {
+            Enemy.EndGrabHitbox();
+            Enemy.RestoreBaseTint();
+        }
+
+        private void OnCaught(Player.PlayerController player)
+        {
+            _caught = true;
+            Enemy.StartGrabCooldown();
+            Enemy.SetCapturedPlayer(player);
+            Sm.ChangeState(Enemy.ReboundTrapState);
+        }
+    }
+
+    /// <summary>
+    /// Attack 04: Zero-gravity horizontal bounce between the closest side wall and ReboundWallCollider.
+    /// Each hit against Colossus's rebound collider deals damage until Inertia dies on the 4th hit.
+    /// </summary>
+    public sealed class EnemyReboundTrapState : EnemyStateBase
+    {
+        private float _elapsed;
+        private int _wallDir;
+        private bool _launched;
+
+        public EnemyReboundTrapState(EnemyController enemy, StateMachine sm) : base(enemy, sm) { }
+        public override EnemyStateId StateId => EnemyStateId.ReboundTrap;
+
+        public override void Enter()
+        {
+            _elapsed = 0f;
+            _launched = false;
+            Enemy.SetStateBanner("REBOUND TRAP!");
+            var p = Enemy.CapturedPlayer;
+            if (p != null)
+            {
+                _wallDir = Enemy.GetClosestWallDirection();
+                p.BeginGrabbed();
+                p.SetGrabbedPosition(Enemy.GetReboundStartPosition(_wallDir));
+                Enemy.ActivateReboundWall(_wallDir, OnReboundColliderHit);
+            }
+        }
+
+        public override void FixedTick(float fixedDeltaTime)
+        {
+            var p = Enemy.CapturedPlayer;
+            if (p == null)
+            {
+                Sm.ChangeState(Enemy.RecoveryState);
+                return;
+            }
+
+            _elapsed += fixedDeltaTime;
+            Enemy.DampHorizontalVelocity(Enemy.GroundDeceleration, fixedDeltaTime);
+
+            if (!_launched && _elapsed >= 0.12f)
+            {
+                _launched = true;
+                float lockedY = Enemy.transform.position.y + Enemy.ReboundHeightY;
+                p.BeginZeroGravityRebound(lockedY, _wallDir, Enemy.ReboundSpeed);
+            }
+
+            if (p.IsDefeated || _elapsed >= 5.0f)
+            {
+                p.EndZeroGravityRebound();
+                Enemy.DeactivateReboundWall();
+                Enemy.SetCapturedPlayer(null);
+                Sm.ChangeState(Enemy.RecoveryState);
+            }
+        }
+
+        public override void Exit()
+        {
+            Enemy.DeactivateReboundWall();
+            var p = Enemy.CapturedPlayer;
+            if (p != null)
+            {
+                p.EndZeroGravityRebound();
+                Enemy.SetCapturedPlayer(null);
+            }
+        }
+
+        private void OnReboundColliderHit(Player.PlayerController player)
+        {
+            player.ApplyReboundDamage(1);
+            Enemy.TriggerFootstepVibration();
+        }
     }
 }

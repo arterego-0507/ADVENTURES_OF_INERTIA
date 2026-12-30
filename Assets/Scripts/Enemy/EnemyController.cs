@@ -53,6 +53,21 @@ namespace AdventuresOfInertia.Enemy
         [SerializeField] private Vector2 weaponSmashKnockback = new Vector2(10f, 3.5f);
         [SerializeField] private float weaponSmashCooldown = 2.6f;
 
+        [Header("Grab & Rebound Trap")]
+        [SerializeField] private EnemyGrabHitbox grabHitbox;
+        [SerializeField] private EnemyReboundWall reboundWall;
+        [SerializeField] private float grabRange = 5.0f;
+        [SerializeField] private float grabJumpHeight = 0.25f;
+        [SerializeField] private float grabPrepDuration = 1.6f;
+        [SerializeField] private float grabActiveDuration = 0.48f;
+        [SerializeField] private float grabCooldown = 1.5f;
+        [SerializeField] private float dashCatchSpeed = 14f;
+        [SerializeField] private float reboundSpeed = 24f;
+        [SerializeField] private float reboundHeightY = 1.4f;
+        [SerializeField] private float leftWallX = -8.5f;
+        [SerializeField] private float rightWallX = 8.5f;
+        [SerializeField] private TextMesh stateBannerText;
+
         [Header("Ground Check & Foot Vibration")]
         [SerializeField] private ArenaController arenaController;
         [SerializeField] private Vector2 groundCheckOffset = new Vector2(0f, -0.10f);
@@ -89,6 +104,7 @@ namespace AdventuresOfInertia.Enemy
         private Vector2 _airColliderOffset;
         private float _kickCooldownTimer;
         private float _weaponSmashCooldownTimer;
+        private float _grabCooldownTimer;
         private float _roarCycleTimer;
         private float _hitFlashTimer;
         private bool _roarRequested;
@@ -96,6 +112,7 @@ namespace AdventuresOfInertia.Enemy
         private int _footStepParity = 1;
         private Color _baseTint;
         private HealthComponent _healthComponent;
+        public Player.PlayerController CapturedPlayer { get; private set; }
 
         public EnemyIntroStatueState IntroStatueState { get; private set; }
         public EnemyIdleState IdleState { get; private set; }
@@ -105,8 +122,14 @@ namespace AdventuresOfInertia.Enemy
         public EnemyKickState KickState { get; private set; }
         public EnemyRoarState RoarState { get; private set; }
         public EnemyWeaponSmashState WeaponSmashState { get; private set; }
+        public EnemyGrabState GrabState { get; private set; }
+        public EnemyReboundTrapState ReboundTrapState { get; private set; }
 
         public bool IsDefeated => _healthComponent != null && _healthComponent.IsDead;
+        public float GrabPrepDuration => grabPrepDuration;
+        public float GrabActiveDuration => grabActiveDuration;
+        public float ReboundSpeed => reboundSpeed;
+        public float ReboundHeightY => reboundHeightY;
         public bool IsGrounded { get; private set; }
         public bool IsLegGapOpen { get; private set; }
         public bool HasTarget => playerTarget != null;
@@ -195,6 +218,12 @@ namespace AdventuresOfInertia.Enemy
                 kickHitbox = GetComponentInChildren<EnemyKickHitbox>();
             if (weaponHitbox == null)
                 weaponHitbox = GetComponentInChildren<EnemyWeaponHitbox>();
+            if (grabHitbox == null)
+                grabHitbox = GetComponentInChildren<EnemyGrabHitbox>();
+            if (reboundWall == null)
+                reboundWall = GetComponentInChildren<EnemyReboundWall>();
+            if (stateBannerText == null)
+                stateBannerText = GetComponentInChildren<TextMesh>();
             _healthComponent = GetComponent<HealthComponent>();
 
             IntroStatueState = new EnemyIntroStatueState(this, _stateMachine);
@@ -205,6 +234,8 @@ namespace AdventuresOfInertia.Enemy
             KickState = new EnemyKickState(this, _stateMachine);
             RoarState = new EnemyRoarState(this, _stateMachine);
             WeaponSmashState = new EnemyWeaponSmashState(this, _stateMachine);
+            GrabState = new EnemyGrabState(this, _stateMachine);
+            ReboundTrapState = new EnemyReboundTrapState(this, _stateMachine);
 
             IgnorePlayerCollision();
             SetLegGapOpen(false);
@@ -250,6 +281,7 @@ namespace AdventuresOfInertia.Enemy
 
             _kickCooldownTimer = Mathf.Max(0f, _kickCooldownTimer - Time.fixedDeltaTime);
             _weaponSmashCooldownTimer = Mathf.Max(0f, _weaponSmashCooldownTimer - Time.fixedDeltaTime);
+            _grabCooldownTimer = Mathf.Max(0f, _grabCooldownTimer - Time.fixedDeltaTime);
             if (!IsLegGapOpen && CurrentStateId != EnemyStateId.IntroStatue && CurrentStateId != EnemyStateId.Roar)
                 _roarCycleTimer -= Time.fixedDeltaTime;
 
@@ -271,12 +303,20 @@ namespace AdventuresOfInertia.Enemy
         public void SetLegGateCollider(BoxCollider2D gate) { legGateCollider = gate; SyncLegGateAlignment(); }
         public void SetKickHitbox(EnemyKickHitbox hitbox) => kickHitbox = hitbox;
         public void SetWeaponHitbox(EnemyWeaponHitbox hitbox) => weaponHitbox = hitbox;
+        public void SetGrabHitbox(EnemyGrabHitbox hitbox) => grabHitbox = hitbox;
+        public void SetReboundWall(EnemyReboundWall wall) => reboundWall = wall;
+        public void SetStateBannerText(TextMesh tm) => stateBannerText = tm;
+        public void SetStateBanner(string label) { if (stateBannerText != null) stateBannerText.text = label; }
+        public void SetCapturedPlayer(Player.PlayerController player) => CapturedPlayer = player;
         public void WakeFromStatue() => _stateMachine.ChangeState(IdleState);
         public void TriggerRoar() => _roarRequested = true;
         public void TriggerWeaponSmash() => _stateMachine.ChangeState(WeaponSmashState);
+        public void TriggerGrab() => _stateMachine.ChangeState(GrabState);
         public void ResetRoarCycleTimer() => _roarCycleTimer = roarCycleInterval;
         public void StartKickCooldown() => _kickCooldownTimer = kickCooldown;
         public void StartWeaponSmashCooldown() => _weaponSmashCooldownTimer = weaponSmashCooldown;
+        public void StartGrabCooldown() => _grabCooldownTimer = grabCooldown;
+        public void RestoreBaseTint() => SetTint(_baseTint);
 
         public void SetLegGapOpen(bool open)
         {
@@ -309,6 +349,58 @@ namespace AdventuresOfInertia.Enemy
             if (IsLegGapOpen || _weaponSmashCooldownTimer > 0f || playerTarget == null || IsTargetBehind)
                 return false;
             return DistanceToTarget <= weaponAttackRange && DistanceToTarget > legDetectRange;
+        }
+
+        public bool ShouldTriggerGrab()
+        {
+            if (IsLegGapOpen || _grabCooldownTimer > 0f || playerTarget == null || IsTargetBehind)
+                return false;
+            float dy = playerTarget.position.y - transform.position.y;
+            return DistanceToTarget <= grabRange && dy >= grabJumpHeight;
+        }
+
+        public void BeginGrabHitbox(System.Action<Player.PlayerController> onGrabbed) =>
+            grabHitbox?.BeginGrab(FacingDirection, onGrabbed);
+
+        public void EndGrabHitbox() => grabHitbox?.EndGrab();
+
+        public bool IsPlayerAirborneInTraversalBounds()
+        {
+            if (playerTarget == null) return false;
+            float px = playerTarget.position.x;
+            if (px < minArenaX - 1.5f || px > maxArenaX + 1.5f)
+                return false;
+            return (playerTarget.position.y - transform.position.y) >= grabJumpHeight;
+        }
+
+        public void ApplyDashCatchMovement(int direction, float dt)
+        {
+            SetFacing(direction);
+            float targetVx = Mathf.Clamp(direction, -1, 1) * dashCatchSpeed;
+            float maxDv = groundAcceleration * 4f * dt;
+            float dv = Mathf.Clamp(targetVx - Rb.linearVelocity.x, -maxDv, maxDv);
+            Rb.AddForce(Vector2.right * (dv / Mathf.Max(0.0001f, dt) * Rb.mass), ForceMode2D.Force);
+        }
+
+        public int GetClosestWallDirection()
+        {
+            float distLeft = Mathf.Abs(transform.position.x - leftWallX);
+            float distRight = Mathf.Abs(rightWallX - transform.position.x);
+            return distLeft <= distRight ? -1 : 1;
+        }
+
+        public Vector3 GetReboundStartPosition(int wallDir) =>
+            new Vector3(transform.position.x + wallDir * 2.4f, transform.position.y + reboundHeightY, transform.position.z);
+
+        public void ActivateReboundWall(int wallDir, System.Action<Player.PlayerController> onHit) =>
+            reboundWall?.Activate(wallDir, onHit);
+
+        public void DeactivateReboundWall() => reboundWall?.Deactivate();
+
+        public void TriggerRoarBothSidesBounce()
+        {
+            if (arenaController != null)
+                arenaController.NotifyBothSidesRoarBounce(transform.position.x, 3.2f, 0.7f);
         }
 
         public void BeginKickHitbox() =>

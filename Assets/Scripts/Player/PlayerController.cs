@@ -148,6 +148,10 @@ namespace AdventuresOfInertia.Player
         private bool _gravityEnabled = true;
 
         public bool IsDefeated => healthComponent != null && healthComponent.IsDead;
+        public bool IsGrabbed { get; private set; }
+        public bool IsInReboundTrap { get; private set; }
+        private float _reboundSpeed = 24f;
+        private float _reboundLockedY;
 
         public PlayerIdleState IdleState { get; private set; }
         public PlayerWalkState WalkState { get; private set; }
@@ -340,6 +344,33 @@ namespace AdventuresOfInertia.Player
                 return;
             }
 
+            if (IsInReboundTrap)
+            {
+                MoveInputX = 0f;
+                IsRunning = false;
+                return;
+            }
+
+            if (IsInReboundTrap)
+            {
+                if (Rb != null)
+                {
+                    Rb.gravityScale = 0f;
+                    var pos = Rb.position;
+                    pos.y = _reboundLockedY;
+                    Rb.position = pos;
+                    Rb.linearVelocity = new Vector2(Rb.linearVelocity.x, 0f);
+                }
+                return;
+            }
+
+            if (IsGrabbed)
+            {
+                MoveInputX = 0f;
+                IsRunning = false;
+                return;
+            }
+
             if (!_hasManualInputOverride)
                 ReadInputActions();
 
@@ -354,6 +385,36 @@ namespace AdventuresOfInertia.Player
             if (IsDefeated)
             {
                 DampHorizontalVelocity(45f, Time.fixedDeltaTime);
+                return;
+            }
+
+            if (IsInReboundTrap)
+            {
+                MoveInputX = 0f;
+                IsRunning = false;
+                return;
+            }
+
+            if (IsInReboundTrap)
+            {
+                if (Rb != null)
+                {
+                    Rb.gravityScale = 0f;
+                    var pos = Rb.position;
+                    pos.y = _reboundLockedY;
+                    Rb.position = pos;
+                    Rb.linearVelocity = new Vector2(Rb.linearVelocity.x, 0f);
+                }
+                return;
+            }
+
+            if (IsGrabbed)
+            {
+                if (Rb != null)
+                {
+                    Rb.gravityScale = 0f;
+                    Rb.linearVelocity = Vector2.zero;
+                }
                 return;
             }
 
@@ -498,8 +559,87 @@ namespace AdventuresOfInertia.Player
             return true;
         }
 
+        public void BeginGrabbed()
+        {
+            IsGrabbed = true;
+            _globalHitPauseTimer = 0f;
+            Time.timeScale = 1f;
+            if (Rb != null)
+            {
+                Rb.gravityScale = 0f;
+                Rb.linearVelocity = Vector2.zero;
+            }
+            _stateMachine.ChangeState(FallState);
+        }
+
+        public void SetGrabbedPosition(Vector3 worldPos)
+        {
+            transform.position = worldPos;
+            if (Rb != null)
+                Rb.position = worldPos;
+        }
+
+        public void ApplyReboundDamage(int damage = 1)
+        {
+            SetTint(new Color(1f, 0.25f, 0.25f, 1f));
+            _hitFlashTimer = hitFlashDuration;
+            TriggerSquashStretch(new Vector2(1.20f, 0.80f));
+            if (healthComponent != null && !healthComponent.IsDead)
+                healthComponent.TakeDamage(damage, new HitInfo { Damage = damage });
+            if (IsDefeated)
+                Debug.Log("Player Defeated");
+        }
+
+        public void ReleaseFromGrab(Vector2 throwVelocity)
+        {
+            IsGrabbed = false;
+            IsInReboundTrap = false;
+            SyncGravityScale(true);
+            ApplyHorizontalLock(0.35f);
+            if (Rb != null)
+            {
+                Rb.linearVelocity = Vector2.zero;
+                Rb.AddForce(throwVelocity * Rb.mass, ForceMode2D.Impulse);
+            }
+        }
+
+        public void BeginZeroGravityRebound(float lockedY, int throwDir, float speed)
+        {
+            IsGrabbed = false;
+            IsInReboundTrap = true;
+            _reboundLockedY = lockedY;
+            _reboundSpeed = Mathf.Max(8f, speed);
+            SetGravityEnabled(false);
+            transform.position = new Vector3(transform.position.x, lockedY, transform.position.z);
+            if (Rb != null)
+            {
+                Rb.position = new Vector2(transform.position.x, lockedY);
+                Rb.gravityScale = 0f;
+                Rb.linearVelocity = new Vector2((throwDir >= 0 ? 1f : -1f) * _reboundSpeed, 0f);
+            }
+        }
+
+        public void ReflectReboundVelocity(int dir)
+        {
+            if (!IsInReboundTrap || Rb == null) return;
+            int d = dir >= 0 ? 1 : -1;
+            SetFacing(d);
+            Rb.linearVelocity = new Vector2(d * _reboundSpeed, 0f);
+        }
+
+        public void EndZeroGravityRebound()
+        {
+            IsInReboundTrap = false;
+            SetGravityEnabled(true);
+        }
+
         public void OnWallBounce(int awayFacingDir, float lockDuration)
         {
+            if (IsInReboundTrap)
+            {
+                ReflectReboundVelocity(awayFacingDir);
+                return;
+            }
             ApplyHorizontalLock(lockDuration);
             SetFacing(awayFacingDir);
             _stateMachine.ChangeState(WallBounceState);

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using AdventuresOfInertia.Core;
+using AdventuresOfInertia.Player;
 using UnityEngine;
 
 namespace AdventuresOfInertia.Arena
@@ -13,6 +14,8 @@ namespace AdventuresOfInertia.Arena
         [Header("References")]
         [SerializeField] private ArenaController arenaController;
         [SerializeField] private Transform playerTarget;
+        [SerializeField] private ArenaTile leftWallTile;
+        [SerializeField] private ArenaTile rightWallTile;
 
         [Header("Wave Tuning")]
         [SerializeField] private float waveSpeedTilesPerSec = 10f;
@@ -21,9 +24,12 @@ namespace AdventuresOfInertia.Arena
         [SerializeField] private float tileHalfWidth = 0.5f;
         [SerializeField] private float hitVerticalTolerance = 0.45f;
         [SerializeField] private int waveDamage = 1;
-        [SerializeField] private Vector2 waveLaunchVelocity = new Vector2(4.5f, 9.0f);
+        [SerializeField] private Vector2 waveLaunchVelocity = new Vector2(-3.5f, 13.5f);
         [SerializeField] private float postHitAmplitudeDecayPerTile = 0.55f;
         [SerializeField] private float behindVibrationImpulse = 1.6f;
+        [SerializeField] private float wallBounceOutwardDistance = 1.35f;
+        [SerializeField] private float wallCornerPushRange = 2.0f;
+        [SerializeField] private Vector2 wallCornerPushVelocity = new Vector2(11f, 5f);
 
         private bool _isWaveActive;
         private int _originIndex;
@@ -41,10 +47,12 @@ namespace AdventuresOfInertia.Arena
                 arenaController = GetComponent<ArenaController>();
         }
 
-        public void Configure(ArenaController arena, Transform player)
+        public void Configure(ArenaController arena, Transform player, ArenaTile leftWall = null, ArenaTile rightWall = null)
         {
             arenaController = arena;
             playerTarget = player;
+            if (leftWall != null) leftWallTile = leftWall;
+            if (rightWall != null) rightWallTile = rightWall;
         }
 
         public void TriggerWave(float impactWorldX, int direction)
@@ -69,6 +77,32 @@ namespace AdventuresOfInertia.Arena
             int behindIdx = _originIndex - _direction;
             if (behindIdx >= 0 && behindIdx < arenaController.Tiles.Count)
                 arenaController.Tiles[behindIdx].TriggerVibration(behindVibrationImpulse);
+
+            TriggerSideWallBounce();
+        }
+
+        private void TriggerSideWallBounce()
+        {
+            if (leftWallTile != null)
+            {
+                leftWallTile.TriggerJumpRecoil(wallBounceOutwardDistance, 0.08f);
+                PushCornerPlayerInward(leftWallTile, 1);
+            }
+            if (rightWallTile != null)
+            {
+                rightWallTile.TriggerJumpRecoil(wallBounceOutwardDistance, 0.08f);
+                PushCornerPlayerInward(rightWallTile, -1);
+            }
+        }
+
+        private void PushCornerPlayerInward(ArenaTile wallTile, int inwardDir)
+        {
+            if (playerTarget == null || wallTile == null) return;
+            float dist = Mathf.Abs(playerTarget.position.x - wallTile.transform.position.x);
+            if (dist > wallCornerPushRange) return;
+
+            var player = playerTarget.GetComponentInParent<PlayerController>();
+            player?.ApplyEnemyKnockback(new Vector2(inwardDir * wallCornerPushVelocity.x, wallCornerPushVelocity.y), 0.25f);
         }
 
         private void FixedUpdate()
@@ -153,7 +187,7 @@ namespace AdventuresOfInertia.Arena
             bool accepted = receiver.OnHitReceived(new HitInfo
             {
                 Damage = waveDamage,
-                Knockback = new Vector2(_direction * Mathf.Abs(waveLaunchVelocity.x), waveLaunchVelocity.y),
+                Knockback = new Vector2(_direction * Mathf.Abs(waveLaunchVelocity.x), Mathf.Abs(waveLaunchVelocity.y)),
                 HitPoint = tile.transform.position,
                 ComboStep = 1
             });

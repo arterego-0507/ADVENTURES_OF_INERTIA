@@ -78,6 +78,16 @@ namespace AdventuresOfInertia.Arena
             }
         }
 
+        public void NotifyBothSidesRoarBounce(float centerWorldX, float sideRadius = 3.0f, float bounceHeight = 0.7f)
+        {
+            for (int i = 0; i < topTiles.Count; i++)
+            {
+                float dx = Mathf.Abs(topTiles[i].transform.position.x - centerWorldX);
+                if (dx <= sideRadius)
+                    topTiles[i].TriggerJumpRecoil(bounceHeight, dx * 0.03f);
+            }
+        }
+
         public ArenaTile NotifyJumpAt(float worldX, float footHalfWidth, int facingDir, float launchHeight = -1f)
         {
             if (topTiles.Count == 0) return null;
