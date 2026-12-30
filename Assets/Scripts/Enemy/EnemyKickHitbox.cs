@@ -1,3 +1,4 @@
+using AdventuresOfInertia.Core;
 using AdventuresOfInertia.Player;
 using UnityEngine;
 
@@ -65,7 +66,21 @@ namespace AdventuresOfInertia.Enemy
                 return;
 
             _hitThisSwing = true;
-            player.ApplyEnemyKnockback(_knockback, 0.32f);
+            var receiver = other.GetComponentInParent<IHitboxReceiver>();
+            if (receiver != null)
+            {
+                receiver.OnHitReceived(new HitInfo
+                {
+                    Damage = 1,
+                    Knockback = _knockback,
+                    HitPoint = other.ClosestPoint(transform.position),
+                    ComboStep = 1
+                });
+            }
+            else
+            {
+                player.ApplyEnemyKnockback(_knockback, 0.32f);
+            }
         }
     }
 }

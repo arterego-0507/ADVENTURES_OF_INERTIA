@@ -11,7 +11,8 @@ namespace AdventuresOfInertia.Enemy
         Reposition,
         Recovery,
         Kick,
-        Roar
+        Roar,
+        WeaponSmash
     }
 
     public abstract class EnemyStateBase : IState
@@ -86,6 +87,18 @@ namespace AdventuresOfInertia.Enemy
                 return;
             }
 
+            if (Enemy.ShouldTriggerWeaponSmash())
+            {
+                Sm.ChangeState(Enemy.WeaponSmashState);
+                return;
+            }
+
+            if (Enemy.ShouldTriggerWeaponSmash())
+            {
+                Sm.ChangeState(Enemy.WeaponSmashState);
+                return;
+            }
+
             _decisionTimer -= fixedDeltaTime;
             if (_decisionTimer > 0f)
                 return;
@@ -138,6 +151,18 @@ namespace AdventuresOfInertia.Enemy
             if (Enemy.ShouldTriggerKick())
             {
                 Sm.ChangeState(Enemy.KickState);
+                return;
+            }
+
+            if (Enemy.ShouldTriggerWeaponSmash())
+            {
+                Sm.ChangeState(Enemy.WeaponSmashState);
+                return;
+            }
+
+            if (Enemy.ShouldTriggerWeaponSmash())
+            {
+                Sm.ChangeState(Enemy.WeaponSmashState);
                 return;
             }
 
@@ -318,5 +343,59 @@ namespace AdventuresOfInertia.Enemy
             if (_timer <= 0f)
                 Sm.ChangeState(Enemy.IdleState);
         }
+    }
+
+    /// <summary>
+    /// Attack 01 (Wooden Weapon Smash) -> triggers Attack 02 (Travelling Ground Wave) at impact.
+    /// </summary>
+    public sealed class EnemyWeaponSmashState : EnemyStateBase
+    {
+        private float _elapsed;
+        private bool _hitboxOpened;
+        private bool _waveTriggered;
+
+        public EnemyWeaponSmashState(EnemyController enemy, StateMachine sm) : base(enemy, sm) { }
+        public override EnemyStateId StateId => EnemyStateId.WeaponSmash;
+
+        public override void Enter()
+        {
+            _elapsed = 0f;
+            _hitboxOpened = false;
+            _waveTriggered = false;
+            Enemy.PlayWeaponSmashAnim();
+        }
+
+        public override void FixedTick(float fixedDeltaTime)
+        {
+            _elapsed += fixedDeltaTime;
+            Enemy.DampHorizontalVelocity(Enemy.GroundDeceleration, fixedDeltaTime);
+
+            float norm = _elapsed / Mathf.Max(0.05f, Enemy.WeaponSmashDuration);
+            bool active = norm >= Enemy.WeaponSmashActiveStart && norm <= Enemy.WeaponSmashActiveEnd;
+
+            if (active && !_hitboxOpened)
+            {
+                _hitboxOpened = true;
+                Enemy.BeginWeaponHitbox();
+                if (!_waveTriggered)
+                {
+                    _waveTriggered = true;
+                    Enemy.TriggerWeaponGroundWave();
+                }
+            }
+            else if (!active && _hitboxOpened)
+            {
+                Enemy.EndWeaponHitbox();
+            }
+
+            if (_elapsed >= Enemy.WeaponSmashDuration)
+            {
+                Enemy.EndWeaponHitbox();
+                Enemy.StartWeaponSmashCooldown();
+                Sm.ChangeState(Enemy.RecoveryState);
+            }
+        }
+
+        public override void Exit() => Enemy.EndWeaponHitbox();
     }
 }

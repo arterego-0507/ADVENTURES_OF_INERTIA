@@ -42,6 +42,17 @@ namespace AdventuresOfInertia.Enemy
         [SerializeField] private float roarAnimDuration = 1.1f;
         [SerializeField] private float postRoarOpenCooldown = 2.0f;
 
+        [Header("Wooden Weapon Smash & Ground Wave")]
+        [SerializeField] private EnemyWeaponHitbox weaponHitbox;
+        [SerializeField] private GroundWaveController groundWaveController;
+        [SerializeField] private float weaponAttackRange = 4.6f;
+        [SerializeField] private float weaponSmashDuration = 0.85f;
+        [SerializeField] private float weaponSmashActiveStart = 0.45f;
+        [SerializeField] private float weaponSmashActiveEnd = 0.72f;
+        [SerializeField] private int weaponSmashDamage = 1;
+        [SerializeField] private Vector2 weaponSmashKnockback = new Vector2(10f, 3.5f);
+        [SerializeField] private float weaponSmashCooldown = 2.6f;
+
         [Header("Ground Check & Foot Vibration")]
         [SerializeField] private ArenaController arenaController;
         [SerializeField] private Vector2 groundCheckOffset = new Vector2(0f, -0.10f);
@@ -61,10 +72,12 @@ namespace AdventuresOfInertia.Enemy
         [SerializeField] private Sprite[] walkWeaponSprites;
         [SerializeField] private Sprite[] kickWeaponSprites;
         [SerializeField] private Sprite[] roarWeaponSprites;
+        [SerializeField] private Sprite[] weaponSmashSprites;
         [SerializeField] private float idleFps = 6f;
         [SerializeField] private float walkFps = 7f;
         [SerializeField] private float kickFps = 11f;
         [SerializeField] private float roarFps = 5f;
+        [SerializeField] private float weaponSmashFps = 10f;
 
         private readonly StateMachine _stateMachine = new StateMachine();
         private readonly Collider2D[] _groundHits = new Collider2D[6];
@@ -75,11 +88,14 @@ namespace AdventuresOfInertia.Enemy
         private Vector2 _airColliderSize;
         private Vector2 _airColliderOffset;
         private float _kickCooldownTimer;
+        private float _weaponSmashCooldownTimer;
         private float _roarCycleTimer;
         private float _hitFlashTimer;
         private bool _roarRequested;
+        private bool _defeatLogged;
         private int _footStepParity = 1;
         private Color _baseTint;
+        private HealthComponent _healthComponent;
 
         public EnemyIntroStatueState IntroStatueState { get; private set; }
         public EnemyIdleState IdleState { get; private set; }
@@ -88,7 +104,9 @@ namespace AdventuresOfInertia.Enemy
         public EnemyRecoveryState RecoveryState { get; private set; }
         public EnemyKickState KickState { get; private set; }
         public EnemyRoarState RoarState { get; private set; }
+        public EnemyWeaponSmashState WeaponSmashState { get; private set; }
 
+        public bool IsDefeated => _healthComponent != null && _healthComponent.IsDead;
         public bool IsGrounded { get; private set; }
         public bool IsLegGapOpen { get; private set; }
         public bool HasTarget => playerTarget != null;
@@ -106,6 +124,9 @@ namespace AdventuresOfInertia.Enemy
         public float KickActiveEnd => kickActiveEnd;
         public float RoarAnimDuration => roarAnimDuration;
         public float PostRoarOpenCooldown => postRoarOpenCooldown;
+        public float WeaponSmashDuration => weaponSmashDuration;
+        public float WeaponSmashActiveStart => weaponSmashActiveStart;
+        public float WeaponSmashActiveEnd => weaponSmashActiveEnd;
         public float DistanceToTarget => playerTarget != null ? Mathf.Abs(playerTarget.position.x - transform.position.x) : float.MaxValue;
         public int DirectionToTarget => playerTarget != null && playerTarget.position.x < transform.position.x ? -1 : 1;
         public bool IsTargetBehind => playerTarget != null && Mathf.Abs(playerTarget.position.x - transform.position.x) > 0.25f && DirectionToTarget != FacingDirection;
@@ -172,6 +193,9 @@ namespace AdventuresOfInertia.Enemy
                 spriteAnimator = GetComponent<SpriteFrameAnimator>();
             if (kickHitbox == null)
                 kickHitbox = GetComponentInChildren<EnemyKickHitbox>();
+            if (weaponHitbox == null)
+                weaponHitbox = GetComponentInChildren<EnemyWeaponHitbox>();
+            _healthComponent = GetComponent<HealthComponent>();
 
             IntroStatueState = new EnemyIntroStatueState(this, _stateMachine);
             IdleState = new EnemyIdleState(this, _stateMachine);
@@ -180,6 +204,7 @@ namespace AdventuresOfInertia.Enemy
             RecoveryState = new EnemyRecoveryState(this, _stateMachine);
             KickState = new EnemyKickState(this, _stateMachine);
             RoarState = new EnemyRoarState(this, _stateMachine);
+            WeaponSmashState = new EnemyWeaponSmashState(this, _stateMachine);
 
             IgnorePlayerCollision();
             SetLegGapOpen(false);
@@ -189,9 +214,6 @@ namespace AdventuresOfInertia.Enemy
 
         private void Update()
         {
-            if (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
-                TriggerRoar();
-
             if (_hitFlashTimer > 0f)
             {
                 _hitFlashTimer -= Time.deltaTime;
@@ -199,12 +221,35 @@ namespace AdventuresOfInertia.Enemy
                     SetTint(_baseTint);
             }
 
+            if (IsDefeated)
+            {
+                if (!_defeatLogged)
+                {
+                    _defeatLogged = true;
+                    EndKickHitbox();
+                    EndWeaponHitbox();
+                    SetLegGapOpen(true);
+                    Debug.Log("Level Completed");
+                }
+                return;
+            }
+
+            if (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
+                TriggerRoar();
+
             _stateMachine.Tick(Time.deltaTime);
         }
 
         private void FixedUpdate()
         {
+            if (IsDefeated)
+            {
+                DampHorizontalVelocity(groundDeceleration, Time.fixedDeltaTime);
+                return;
+            }
+
             _kickCooldownTimer = Mathf.Max(0f, _kickCooldownTimer - Time.fixedDeltaTime);
+            _weaponSmashCooldownTimer = Mathf.Max(0f, _weaponSmashCooldownTimer - Time.fixedDeltaTime);
             if (!IsLegGapOpen && CurrentStateId != EnemyStateId.IntroStatue && CurrentStateId != EnemyStateId.Roar)
                 _roarCycleTimer -= Time.fixedDeltaTime;
 
@@ -222,12 +267,16 @@ namespace AdventuresOfInertia.Enemy
         }
 
         public void SetArenaController(ArenaController arena) => arenaController = arena;
+        public void SetGroundWaveController(GroundWaveController wave) => groundWaveController = wave;
         public void SetLegGateCollider(BoxCollider2D gate) { legGateCollider = gate; SyncLegGateAlignment(); }
         public void SetKickHitbox(EnemyKickHitbox hitbox) => kickHitbox = hitbox;
+        public void SetWeaponHitbox(EnemyWeaponHitbox hitbox) => weaponHitbox = hitbox;
         public void WakeFromStatue() => _stateMachine.ChangeState(IdleState);
         public void TriggerRoar() => _roarRequested = true;
+        public void TriggerWeaponSmash() => _stateMachine.ChangeState(WeaponSmashState);
         public void ResetRoarCycleTimer() => _roarCycleTimer = roarCycleInterval;
         public void StartKickCooldown() => _kickCooldownTimer = kickCooldown;
+        public void StartWeaponSmashCooldown() => _weaponSmashCooldownTimer = weaponSmashCooldown;
 
         public void SetLegGapOpen(bool open)
         {
@@ -255,10 +304,32 @@ namespace AdventuresOfInertia.Enemy
             return dx <= legDetectRange && dy <= 1.4f;
         }
 
+        public bool ShouldTriggerWeaponSmash()
+        {
+            if (IsLegGapOpen || _weaponSmashCooldownTimer > 0f || playerTarget == null || IsTargetBehind)
+                return false;
+            return DistanceToTarget <= weaponAttackRange && DistanceToTarget > legDetectRange;
+        }
+
         public void BeginKickHitbox() =>
             kickHitbox?.BeginKick(FacingDirection, new Vector2(FacingDirection * Mathf.Abs(kickKnockback.x), kickKnockback.y));
 
         public void EndKickHitbox() => kickHitbox?.EndKick();
+
+        public void BeginWeaponHitbox() =>
+            weaponHitbox?.BeginSmash(FacingDirection, weaponSmashDamage, new Vector2(FacingDirection * Mathf.Abs(weaponSmashKnockback.x), weaponSmashKnockback.y));
+
+        public void EndWeaponHitbox() => weaponHitbox?.EndSmash();
+
+        public void TriggerWeaponGroundWave()
+        {
+            TriggerFootstepVibration();
+            if (groundWaveController == null) return;
+            float impactX = weaponHitbox != null
+                ? weaponHitbox.GetImpactWorldPosition(FacingDirection).x
+                : transform.position.x + FacingDirection * 2.2f;
+            groundWaveController.TriggerWave(impactX, FacingDirection);
+        }
 
         public void TriggerHitZoneFeedback(HitZoneType zone, bool damaged)
         {
@@ -312,6 +383,7 @@ namespace AdventuresOfInertia.Enemy
         public void PlayWalkAnim() => spriteAnimator?.Play(walkWeaponSprites, walkFps, true);
         public void PlayKickAnim() => spriteAnimator?.Play(kickWeaponSprites, kickFps, false);
         public void PlayRoarAnim() => spriteAnimator?.Play(roarWeaponSprites, roarFps, false);
+        public void PlayWeaponSmashAnim() => spriteAnimator?.Play(weaponSmashSprites, weaponSmashFps, false);
 
         private void SyncLegGateAlignment()
         {

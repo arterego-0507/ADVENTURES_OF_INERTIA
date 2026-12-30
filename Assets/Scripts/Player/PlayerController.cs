@@ -9,7 +9,7 @@ namespace AdventuresOfInertia.Player
     /// Controls Inertia's locomotion, jump physics, wall bounce, and ground 3-slash combo.
     /// </summary>
     [RequireComponent(typeof(BoxCollider2D))]
-    public class PlayerController : CharacterMotorBase, IKnockbackReceiver
+    public class PlayerController : CharacterMotorBase, IKnockbackReceiver, IHitboxReceiver
     {
         [Header("Movement Tuning")]
         [SerializeField] private float walkSpeed = 3.8f;
@@ -107,6 +107,11 @@ namespace AdventuresOfInertia.Player
             new ComboStepConfig { duration = 0.26f, endFrameHoldDuration = 0.16f, activeStartNormalized = 0.28f, activeEndNormalized = 0.72f, forwardStepImpulse = 2.5f, damage = 2, knockback = new Vector2(4.0f, -2.0f), animFps = 18f }
         };
 
+        [Header("Health & Hurt Feedback")]
+        [SerializeField] private HealthComponent healthComponent;
+        [SerializeField] private float hitFlashDuration = 0.14f;
+        [SerializeField] private float playerHitTimePause = 0.25f;
+
         [Header("Input")]
         [SerializeField] private InputActionAsset inputActions;
 
@@ -133,11 +138,16 @@ namespace AdventuresOfInertia.Player
         private float _horizontalLockTimer;
         private float _apexHangTimer;
         private float _hitStopTimer;
+        private float _hitFlashTimer;
+        private float _globalHitPauseTimer;
         private Vector2 _savedHitStopVelocity;
+        private Color _baseTint = Color.white;
         private bool _jumpCutEarly;
         private bool _hasManualInputOverride;
         private bool _manualSprint;
         private bool _gravityEnabled = true;
+
+        public bool IsDefeated => healthComponent != null && healthComponent.IsDead;
 
         public PlayerIdleState IdleState { get; private set; }
         public PlayerWalkState WalkState { get; private set; }
@@ -187,6 +197,10 @@ namespace AdventuresOfInertia.Player
         protected override void Awake()
         {
             base.Awake();
+            var sr = GetComponentInChildren<SpriteRenderer>();
+            _baseTint = sr != null ? sr.color : Color.white;
+            if (healthComponent == null)
+                healthComponent = GetComponent<HealthComponent>();
             Rb.freezeRotation = true;
             Rb.interpolation = RigidbodyInterpolation2D.Interpolate;
             SyncGravityScale(false);
@@ -242,12 +256,8 @@ namespace AdventuresOfInertia.Player
                 spriteAnimator = GetComponent<SpriteFrameAnimator>();
             if (playerHitbox == null)
                 playerHitbox = GetComponentInChildren<PlayerHitbox>();
-            if (visualTransform == null)
-            {
-                var sr = GetComponentInChildren<SpriteRenderer>();
-                if (sr != null && sr.transform != transform)
-                    visualTransform = sr.transform;
-            }
+            if (visualTransform == null && sr != null && sr.transform != transform)
+                visualTransform = sr.transform;
 
             IdleState = new PlayerIdleState(this, _stateMachine);
             WalkState = new PlayerWalkState(this, _stateMachine);
@@ -278,6 +288,11 @@ namespace AdventuresOfInertia.Player
 
         private void OnDisable()
         {
+            if (_globalHitPauseTimer > 0f)
+            {
+                _globalHitPauseTimer = 0f;
+                Time.timeScale = 1f;
+            }
             _moveAction?.Disable();
             _jumpAction?.Disable();
             _sprintAction?.Disable();
@@ -302,6 +317,29 @@ namespace AdventuresOfInertia.Player
 
         private void Update()
         {
+            if (_globalHitPauseTimer > 0f)
+            {
+                _globalHitPauseTimer -= Time.unscaledDeltaTime;
+                if (_globalHitPauseTimer <= 0f)
+                    Time.timeScale = 1f;
+                else
+                    return;
+            }
+
+            if (_hitFlashTimer > 0f)
+            {
+                _hitFlashTimer -= Time.deltaTime;
+                if (_hitFlashTimer <= 0f)
+                    SetTint(_baseTint);
+            }
+
+            if (IsDefeated)
+            {
+                MoveInputX = 0f;
+                IsRunning = false;
+                return;
+            }
+
             if (!_hasManualInputOverride)
                 ReadInputActions();
 
@@ -313,6 +351,12 @@ namespace AdventuresOfInertia.Player
 
         private void FixedUpdate()
         {
+            if (IsDefeated)
+            {
+                DampHorizontalVelocity(45f, Time.fixedDeltaTime);
+                return;
+            }
+
             if (_hitStopTimer > 0f)
             {
                 _hitStopTimer -= Time.fixedDeltaTime;
@@ -422,6 +466,36 @@ namespace AdventuresOfInertia.Player
                 Rb.linearVelocity = Vector2.zero;
                 Rb.AddForce(impulseVelocity * Rb.mass, ForceMode2D.Impulse);
             }
+        }
+
+        public bool OnHitReceived(HitInfo hit)
+        {
+            if (IsDefeated)
+                return false;
+
+            if (healthComponent != null)
+            {
+                var res = CombatResolver.ResolveHit(healthComponent, HitZoneType.Vulnerable, hit);
+                if (res != HitResolutionResult.Accepted)
+                    return false;
+            }
+
+            SetTint(new Color(1f, 0.25f, 0.25f, 1f));
+            _hitFlashTimer = hitFlashDuration;
+
+            if (playerHitTimePause > 0f)
+            {
+                _globalHitPauseTimer = playerHitTimePause;
+                Time.timeScale = 0f;
+            }
+
+            if (hit.Knockback.sqrMagnitude > 0.01f)
+                ApplyEnemyKnockback(hit.Knockback, 0.28f);
+
+            if (IsDefeated)
+                Debug.Log("Player Defeated");
+
+            return true;
         }
 
         public void OnWallBounce(int awayFacingDir, float lockDuration)
